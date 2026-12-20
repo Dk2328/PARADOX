@@ -1,6 +1,8 @@
 # PARADOX release checkpoint
 
-**v1.0.0** · All twelve local milestones are complete within the [audited scope](FINAL_PROJECT_AUDIT.md). The local source snapshot starts a new Git history. Earlier releases are documented by reports and preserved archives. This package includes opt-in temporary visitor sessions and deployment configuration. Public release, project licensing and a live host remain owner decisions.
+**v1.0.1** · The [public source tag](https://github.com/Dk2328/PARADOX/tree/v1.0.1) includes the [MIT license](LICENSE). The application and trained model are unchanged from v1.0.0. The [release checklist](RELEASE_CHECKLIST.md) tracks publication and hosting independently.
+
+**v1.0.0** · All twelve local milestones are complete within the [audited scope](FINAL_PROJECT_AUDIT.md). This snapshot starts the Git history and predates the license file. Earlier phases are documented by reports and preserved archives. This package includes opt-in temporary visitor sessions and deployment configuration.
 
 The [latest checks](FINAL_TEST_REPORT.md) cover 259 backend tests, 19 frontend tests, a production build, a recovered interactive walkthrough and two isolated runtime sessions. The original city checksum matched at the end of the review. The [report](PARADOX_PROJECT_REPORT.md), [manual](PARADOX_USER_MANUAL.md) and [study guide](PARADOX_TECHNICAL_EXPLANATION.md) accompany the source.
 

@@ -21,17 +21,26 @@
 - [x] Confirmed the original repository, clean starting tree, v1.0.0 at ec300d4 and the previously verified source ZIP digest. Six README images and the AI assistance disclosure are present. The private database directory remains untracked.
 - [x] Owner approved public publication under their personal GitHub account. Added the MIT license with the requested copyright credit in a separate publication commit. Preserve the original tag and archive.
 - [x] Confirmed the Render Blueprint requests one free Docker service and two visitor slots. The 512 MB, 0.1 CPU plan is a trial target. Local Docker is unavailable. Require zero paid overages and check provider quotas before deployment.
-- [ ] Verify GitHub repository, release and downloadable archive.
+- [x] Verify GitHub repository, licensed tag and downloadable source.
+- [ ] Publish the GitHub Release entry with the matching ZIP and add repository topics.
 - [ ] Verify the live site, 76 buildings, discovery, failure detection, repair, formal verification and separate visitor sessions.
-- [ ] Insert verified links in the portfolio drafts. Leave LinkedIn unpublished.
+- [x] Insert verified GitHub and walkthrough links in the portfolio drafts. Leave LinkedIn unpublished. Add a live link only after the hosted workflow passes.
 
 ## Owner actions remaining
 
 - [x] Review licensing, authorship, visibility and repository destination. Approve publication before pushing.
 - [ ] Test the Linux image and provider limits. Verify the deployed URL and session separation before posting any links.
 - [ ] If target hardware or a clean computer becomes available, document those results separately.
+
+## Publication and academic review record
+
 - [x] GitHub repository https://github.com/Dk2328/PARADOX created with the approved description. Remote main matched 046cadd and v1.0.0 matched ec300d4 after the atomic push.
 - [x] Independently verified public main, original tag, license and repository contents. No published release was visible. Preserved the original snapshot and prepared a licensed patch release.
 - [x] Completed the redesigned engineering README draft, resume and LinkedIn drafts, and 14 vector illustrations using the existing implementation and walkthrough.
 - [x] Saved nine benchmark graphics, a new academic title page, unsigned preliminary templates and a separate portfolio folder. The original 27-page edition and verified v1.0.0 package are unchanged.
 - [x] Assembled the new A4 report in Word. Checked the first PDF and identified sparse final pages for editorial correction. Prepared v1.0.1 licensing notes, system diagram and walkthrough.
+- [x] Published v1.0.1 at 0859dda on the existing repository. The local 283-file release archive passed CRC, byte, model, attribution, source link and sensitive-path checks. Verified the unchanged original tag and archive.
+- [x] Downloaded the public v1.0.1 source from GitHub. All 283 files matched the local licensed distribution after text newline normalisation. The public tag page and recording each returned HTTP 200.
+- [x] Reviewed every page thumbnail and the cover, architecture, charts, code and tables. Final report has 80 A4 pages with 12 preliminary pages, 68 numbered body pages, 33 figures, 23 numbered tables and 14 cited references. All 215 page links resolved.
+- [x] Packaged the academic editions, diagrams, application captures, original video, technical guides, source archive, evidence and updated career materials separately. Verified the portfolio manifest. No academic identity documents or private project databases were added to Git.
+- [x] Public GitHub HTML contains all seven README images and the video link. GitHub reports the MIT license. The downloadable tag was independently verified. The separate release entry, repository topics and hosted URL are tracked separately.
