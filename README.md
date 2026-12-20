@@ -318,4 +318,4 @@ Useful next experiments include varying relative placement in pair probes, exten
 
 ## Credits and release terms
 
-OpenAI Codex assisted with development, testing and documentation. The executable learning and verification pipeline runs locally using the DSL, the bundled ranker and Z3. No external language model service is needed. Project licensing awaits the owner's decision. See the [dependency and asset review](THIRD_PARTY_NOTICES.md) and [browser notices](frontend/public/third-party-notices.txt).
+OpenAI Codex assisted with development, testing and documentation. The executable learning and verification pipeline runs locally using the DSL, the bundled ranker and Z3. No external language model service is needed. Original PARADOX work is available under the [MIT License](LICENSE). See the [dependency and asset review](THIRD_PARTY_NOTICES.md) and [browser notices](frontend/public/third-party-notices.txt).

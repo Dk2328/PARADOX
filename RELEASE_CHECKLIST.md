@@ -16,8 +16,17 @@
 - [x] Checked the 280-file source manifest against the prior 253 paths. Model digest, required files, relative links, exclusions, credential patterns and whitespace checks passed. Both isolated visitor sessions verified the reorder using the new install.
 - [x] Prepared the v1.0.0 snapshot for local distribution. The package index, checksum list and archive validation record are external to the tagged source so the ZIP does not contain its own checksum.
 
+## Public release
+
+- [x] Confirmed the original repository, clean starting tree, v1.0.0 at ec300d4 and the previously verified source ZIP digest. Six README images and the AI assistance disclosure are present. The private database directory remains untracked.
+- [x] Owner approved public publication under their personal GitHub account. Added the MIT license with the requested copyright credit in a separate publication commit. Preserve the original tag and archive.
+- [x] Confirmed the Render Blueprint requests one free Docker service and two visitor slots. The 512 MB, 0.1 CPU plan is a trial target. Local Docker is unavailable. Require zero paid overages and check provider quotas before deployment.
+- [ ] Verify GitHub repository, release and downloadable archive.
+- [ ] Verify the live site, 76 buildings, discovery, failure detection, repair, formal verification and separate visitor sessions.
+- [ ] Insert verified links in the portfolio drafts. Leave LinkedIn unpublished.
+
 ## Owner actions remaining
 
-- [ ] Review licensing, authorship, visibility and repository destination. Approve publication before pushing.
+- [x] Review licensing, authorship, visibility and repository destination. Approve publication before pushing.
 - [ ] Test the Linux image and provider limits. Verify the deployed URL and session separation before posting any links.
 - [ ] If target hardware or a clean computer becomes available, document those results separately.
