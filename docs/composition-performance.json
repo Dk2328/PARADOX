@@ -1,0 +1,26 @@
+{
+  "preview_1": {
+    "samples": 10,
+    "medianMs": 11.789,
+    "maxMs": 15.089,
+    "bytes": 2032
+  },
+  "compare_1": {
+    "samples": 10,
+    "medianMs": 19.569,
+    "maxMs": 21.851,
+    "bytes": 4125
+  },
+  "preview_76": {
+    "samples": 10,
+    "medianMs": 17.501,
+    "maxMs": 25.933,
+    "bytes": 101652
+  },
+  "compare_76": {
+    "samples": 10,
+    "medianMs": 33.212,
+    "maxMs": 42.814,
+    "bytes": 205901
+  }
+}

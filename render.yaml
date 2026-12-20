@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: paradox-harbor-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PARADOX_DEMO_SESSIONS
+        value: "2"

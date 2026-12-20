@@ -1,0 +1,16 @@
+# The image needs the editor build inputs and the Python runtime only.
+**
+!Dockerfile
+!backend/requirements-production.txt
+!backend/app/**/*.py
+!backend/app/intelligence/ml/ranker.json
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.ts
+!frontend/tsconfig.json
+!frontend/src/**/*.tsx
+!frontend/src/**/*.ts
+!frontend/src/**/*.css
+!frontend/public/paradox.svg
+!frontend/public/third-party-notices.txt

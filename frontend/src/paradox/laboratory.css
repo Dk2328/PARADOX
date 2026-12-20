@@ -1,0 +1,59 @@
+.constraint-lab {font-size:12px;color:#c2cbda;font-variant-numeric:tabular-nums}
+.constraint-lab .cl-library,.constraint-lab fieldset {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:11px;
+  padding:15px 0;min-width:0;border-bottom:1px solid var(--border)
+}
+.constraint-lab fieldset:last-child {border-bottom:0}
+.constraint-lab h3 {margin-bottom:0}
+.constraint-lab h3 svg {color:var(--purple)}
+.constraint-lab p,.constraint-lab .lab-row>span,.constraint-lab small {
+  font-size:11px;color:#a2adbf
+}
+.constraint-lab .cl-link,.constraint-lab .scope-list button {
+  color:var(--accent);display:inline-flex;align-items:center;gap:4px;
+  font-weight:550;font-size:11.5px;white-space:nowrap
+}
+.constraint-lab .cl-link:hover,.constraint-lab .scope-list button:hover {color:white}
+.constraint-lab .cl-list {
+  max-height:168px;overflow-y:auto;background:#0d1118;border:1px solid var(--border);border-radius:7px
+}
+.constraint-lab .cl-row {display:flex;align-items:center;padding:0 10px;gap:10px}
+.constraint-lab .cl-row+.cl-row {border-top:1px solid var(--border)}
+.constraint-lab .cl-row:hover {background:var(--field)}
+.constraint-lab .cl-row[data-edit=true] {background:#232038}
+.constraint-lab .cl-edit {
+  flex:1;min-width:0;text-align:left;display:grid;align-items:center;
+  grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 8px;padding:9px 0;color:#e6ebf5;font-weight:550
+}
+.constraint-lab .cl-edit small {font-weight:400}
+.constraint-lab .cl-edit small:last-child {grid-column:1/-1}
+.constraint-lab .cl-edit svg {color:var(--muted)}
+.constraint-lab .cl-edit:hover svg {color:var(--accent)}
+.constraint-lab [role=switch] {width:28px;flex-shrink:0;padding:3px;background:#3b4554;border-radius:20px}
+.constraint-lab [role=switch]::before {
+  content:'';display:block;width:11px;height:11px;border-radius:50%;background:#d8deea;transition:transform .15s
+}
+.constraint-lab [role=switch][aria-checked=true] {background:var(--accent)}
+.constraint-lab [role=switch][aria-checked=true]::before {transform:translateX(11px);background:#122b33}
+.constraint-lab .cl-field {display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+.constraint-lab .cl-columns,.constraint-lab .cl-coordinates {display:grid;gap:8px}
+.constraint-lab .cl-columns {grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.constraint-lab .cl-coordinates {grid-template-columns:repeat(2,minmax(0,1fr))}
+.constraint-lab .cl-field textarea {
+  width:100%;min-height:34px;background:#0f121a;border:1px solid #343d4a;
+  border-radius:6px;resize:vertical;padding:7px 9px;outline-color:var(--accent)
+}
+.constraint-lab .cl-field :is(input,textarea) {color:#e4ebf3}
+.constraint-lab .rule-builder {padding:0;border:0}
+.constraint-lab .num-field input {color:var(--accent)}
+.constraint-lab .num-field input:invalid,.constraint-lab p[role=alert] {color:#ffa0a8;overflow-wrap:anywhere}
+.constraint-lab .lab-tabs {flex-wrap:wrap}
+.constraint-lab .lab-tabs button {white-space:nowrap;padding:0 4px}
+.constraint-lab .scope-list {margin:0}
+.constraint-lab .scope-list .lab-row {padding:0;margin-bottom:6px}
+.constraint-lab .cl-enable {display:flex;align-items:center;gap:6px;margin-right:auto;cursor:pointer}
+.constraint-lab input[type=checkbox] {accent-color:var(--accent)}
+@media(max-height:820px){
+  .constraint-lab .cl-library,.constraint-lab fieldset {padding:12px 0;gap:8px}
+  .constraint-lab .cl-list {max-height:113px}
+}

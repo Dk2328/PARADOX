@@ -1,0 +1,65 @@
+{
+  "selected": "Random Forest",
+  "preferred": "ml",
+  "training": {
+    "seed": 4050,
+    "tasks": 7000,
+    "validationTasks": 1000,
+    "source": "9fde069120efe4b645e300835a5a7b8630bc92584491e33d7034feceb6aa9992",
+    "python": "3.14.3",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "sampleCounts": {
+      "incorrect": 54703,
+      "invalid": 55872,
+      "spurious": 29810,
+      "agreement": 9558
+    }
+  },
+  "fitSeconds": {
+    "Logistic Regression": 1.51,
+    "Random Forest": 2.487,
+    "Gradient Boosting": 24.465
+  },
+  "validation": {
+    "Symbolic": {
+      "top1": 0.166,
+      "top5": 0.301,
+      "mrr": 0.2680560263858588,
+      "budgetRecovery": 0.833,
+      "rankMs": 0.0
+    },
+    "Logistic Regression": {
+      "top1": 0.938,
+      "top5": 0.986,
+      "mrr": 0.95875,
+      "budgetRecovery": 0.986,
+      "rankMs": 1.122650020988658
+    },
+    "Random Forest": {
+      "top1": 0.954,
+      "top5": 0.986,
+      "mrr": 0.96775,
+      "budgetRecovery": 0.986,
+      "rankMs": 1.9278000108897686
+    },
+    "Gradient Boosting": {
+      "top1": 0.954,
+      "top5": 0.986,
+      "mrr": 0.9676666666666667,
+      "budgetRecovery": 0.986,
+      "rankMs": 1.9604000262916088
+    }
+  },
+  "sizeBytes": {
+    "Logistic Regression": 3195,
+    "Random Forest": 131878,
+    "Gradient Boosting": 22024
+  },
+  "exportMaxAbsError": {
+    "Logistic Regression": 1.1368683772161603e-13,
+    "Random Forest": 5.551115123125783e-16,
+    "Gradient Boosting": 1.7763568394002505e-15
+  },
+  "budget": 10
+}

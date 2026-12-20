@@ -1,0 +1,185 @@
+{
+  "seed": 4050,
+  "model": "Random Forest",
+  "modelBytes": 131878,
+  "budget": 10,
+  "modelDigest": "4feaae9e7646b1f19e92daf3143f1a03dc12eff17c318e24505f9f8df2ad26df",
+  "test": {
+    "tasks": 1000,
+    "fullEvaluations": 141217,
+    "unrecovered": 15,
+    "ambiguous": 742,
+    "empty": 1,
+    "families": {
+      "combination": 112,
+      "increase": 111,
+      "decrease": 111,
+      "multiply": 111,
+      "divide": 111,
+      "constant": 111,
+      "move": 111,
+      "percentage": 111,
+      "cross": 111
+    },
+    "symbolic": {
+      "top1": 167,
+      "top5": 310,
+      "mrr": 0.27089592234925497,
+      "recoveredAt10": 841,
+      "meanEvaluations": 12.881218274111674,
+      "medianEvaluations": 8,
+      "firstVerifiedGeneralized": 669,
+      "unresolvedAt10": 159,
+      "prefixEvaluations": 14461,
+      "rankMs": {
+        "mean": 0.0022140012006275356,
+        "median": 0.0017999554984271526
+      },
+      "hitMs": {
+        "mean": 2.7178408118877275,
+        "median": 1.832100038882345
+      },
+      "fullMs": {
+        "mean": 14.565958798513748,
+        "median": 12.123449996579438
+      }
+    },
+    "random": {
+      "top1": 7,
+      "top5": 44,
+      "mrr": 0.0470576061256229,
+      "recoveredAt10": 90,
+      "meanEvaluations": 62.36649746192894,
+      "medianEvaluations": 58,
+      "firstVerifiedGeneralized": 431,
+      "unresolvedAt10": 910,
+      "prefixEvaluations": 63204,
+      "rankMs": {
+        "mean": 0.023753801826387644,
+        "median": 0.020099978428333998
+      },
+      "hitMs": {
+        "mean": 7.261449746080783,
+        "median": 5.821100028697401
+      },
+      "fullMs": {
+        "mean": 14.783146399422549,
+        "median": 12.488150008721277
+      }
+    },
+    "ml": {
+      "top1": 962,
+      "top5": 985,
+      "mrr": 0.9728333333333333,
+      "recoveredAt10": 985,
+      "meanEvaluations": 1.0274111675126905,
+      "medianEvaluations": 1,
+      "firstVerifiedGeneralized": 962,
+      "unresolvedAt10": 15,
+      "prefixEvaluations": 2785,
+      "rankMs": {
+        "mean": 2.8011803995468654,
+        "median": 2.2455000143963844
+      },
+      "hitMs": {
+        "mean": 4.37170355433012,
+        "median": 3.454199992120266
+      },
+      "fullMs": {
+        "mean": 17.45666370005347,
+        "median": 14.563050033757463
+      }
+    },
+    "postRank": {
+      "top1": 754,
+      "top5": 985,
+      "mrr": 0.851,
+      "recoveredAt10": 985
+    }
+  },
+  "structure": {
+    "tasks": 1000,
+    "fullEvaluations": 118954,
+    "unrecovered": 331,
+    "ambiguous": 661,
+    "empty": 0,
+    "families": {
+      "affine": 1000
+    },
+    "symbolic": {
+      "top1": 0,
+      "top5": 0,
+      "mrr": 0.06082727272727273,
+      "recoveredAt10": 1,
+      "meanEvaluations": 10.998505231689089,
+      "medianEvaluations": 11,
+      "firstVerifiedGeneralized": 669,
+      "unresolvedAt10": 999,
+      "prefixEvaluations": 45412,
+      "rankMs": {
+        "mean": 0.0018406001036055386,
+        "median": 0.0016999547369778156
+      },
+      "hitMs": {
+        "mean": 2.486219433009602,
+        "median": 2.238999994006008
+      },
+      "fullMs": {
+        "mean": 11.65663599933032,
+        "median": 11.589449975872412
+      }
+    },
+    "random": {
+      "top1": 3,
+      "top5": 21,
+      "mrr": 0.025658074028854068,
+      "recoveredAt10": 41,
+      "meanEvaluations": 61.228699551569505,
+      "medianEvaluations": 61,
+      "firstVerifiedGeneralized": 389,
+      "unresolvedAt10": 959,
+      "prefixEvaluations": 79016,
+      "rankMs": {
+        "mean": 0.020802400598768145,
+        "median": 0.019700033590197563
+      },
+      "hitMs": {
+        "mean": 7.492950822328328,
+        "median": 7.048700004816055
+      },
+      "fullMs": {
+        "mean": 11.686372798751108,
+        "median": 11.51134996325709
+      }
+    },
+    "ml": {
+      "top1": 392,
+      "top5": 649,
+      "mrr": 0.5111739600287867,
+      "recoveredAt10": 654,
+      "meanEvaluations": 2.0687593423019432,
+      "medianEvaluations": 1,
+      "firstVerifiedGeneralized": 664,
+      "unresolvedAt10": 346,
+      "prefixEvaluations": 39438,
+      "rankMs": {
+        "mean": 2.3534649997018278,
+        "median": 2.2430000244639814
+      },
+      "hitMs": {
+        "mean": 3.8471002976886193,
+        "median": 3.5997999948449433
+      },
+      "fullMs": {
+        "mean": 14.13826199999312,
+        "median": 13.845849985955283
+      }
+    },
+    "postRank": {
+      "top1": 669,
+      "top5": 669,
+      "mrr": 0.669,
+      "recoveredAt10": 669
+    }
+  }
+}

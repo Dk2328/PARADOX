@@ -1,0 +1,82 @@
+.px-witness {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 1 0;
+  min-height: 250px;
+  min-width: 0;
+  width: 100%;
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 52% 50%, #203042 0%, #101925 54%, #0b1019 94%);
+  font-variant-numeric: tabular-nums;
+}
+.px-witness canvas {cursor: grab}
+.px-witness canvas:active {cursor: grabbing}
+.px-legend, .px-view-tools, .px-readout {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  z-index: 3;
+}
+.px-legend {
+  top: 16px;
+  left: 16px;
+  gap: 14px;
+  font-size: 11px;
+  color: #d3dce8;
+  text-shadow: 0 1px 5px #080d18;
+  pointer-events: none;
+}
+.px-legend span {display: inline-flex; align-items: center; gap: 6px}
+.px-legend span::before {content: ""; width: 8px; height: 8px; background: #b4c1cf; border-radius: 2px}
+.px-legend span + span::before {background: #4fe6ff38; border: 1px solid #4fe6ff}
+.px-view-tools, .px-readout {
+  border-radius: 9px;
+  border: 1px solid #abbede30;
+  background: #0b111bee;
+  box-shadow: 0 4px 14px #070b1426;
+}
+.px-view-tools {top: 10px; right: 12px; gap: 2px; padding: 3px}
+.px-view-tools button {display: grid; place-items: center; width: 27px; height: 26px; color: #b5bfd1; border-radius: 5px}
+.px-view-tools button:hover {background: #ffffff14; color: white}
+.px-view-tools button[aria-pressed=true] {color: #8cecff; background: #4fe6ff1f}
+.px-readout {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  width: max-content;
+  padding: 8px 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: #dce4ef;
+}
+.px-readout > div {min-width: 0; max-width: 200px; padding: 0 17px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis}
+.px-readout > div:first-child::first-letter {text-transform: uppercase}
+.px-readout > div + div {border-left: 1px solid #343c4b; flex-shrink: 0}
+.px-readout small {display: block; font-size: 9px; color: #a1aec1; letter-spacing: 1px; text-transform: uppercase}
+.px-readout strong {font-size: 13px; font-weight: 600}
+.px-measure {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%,calc(-100% - 9px));
+  pointer-events: none;
+  font-size: 11px;
+  font-weight: 650;
+  color: white;
+  background: #101521f5;
+  border: 1px solid;
+  border-radius: 5px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px #06091055;
+}
+@container (max-width: 430px) {
+  .px-readout > div {padding: 0 10px; max-width: 108px}
+  .px-legend {gap: 7px; left: 10px; font-size: 10px}
+  .px-view-tools {right: 8px}
+}
+@container (max-width: 315px) {
+  .px-readout > div:first-child, .px-legend {display: none}
+  .px-readout > div:nth-child(2) {border: 0}
+}

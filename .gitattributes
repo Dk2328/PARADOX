@@ -1,0 +1,6 @@
+* text=auto
+*.cmd text eol=crlf
+*.png binary
+*.webm binary
+# The experiment identifies the exported forest by its exact bytes.
+backend/app/intelligence/ml/ranker.json -text

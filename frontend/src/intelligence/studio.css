@@ -1,0 +1,65 @@
+header .studio-entry[aria-pressed=true] {border-color:#9980ca;background:#382b56}
+.discovery {width:382px;max-width:97vw;--violet:#c2abff}
+.discovery .lab-tabs button[aria-pressed=true] {color:#d7c7ff;background:#302745;box-shadow:inset 0 0 0 1px #50406b}
+.studio-tabs {margin:14px var(--pad) 0}
+.discovery .lab-scroll>p,.teach-session p,.search-report p,.hypotheses p,.teach-evidence p,.discoveries p {color:#aeb7c7;font-size:12px;line-height:1.6;margin:11px 0 0}
+.discovery .lab-row h3 svg,.teach-session h3,.discovery .tally,.discovery .save-discovery,.discoveries code,.hypothesis code {color:var(--violet)}
+.discovery .teach-btn {background:#bea6fd;color:#1d1335}
+.discovery .teach-btn:hover:not(:disabled) {background:#d1bdff}
+.teach-session,.teach-evidence,.search-report,.discoveries {padding:17px 0}
+.teach-session {border-bottom:1px solid var(--border)}
+.discovery section,.discovery section h3 {margin:0}
+.discovery .preview-target {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-bottom:9px;font-size:11.5px}
+.preview-target span:last-child {color:var(--accent)}
+.discovery .preview-target:hover {color:white}
+.teach-session button:not(.icon) {height:32px;padding:0 11px;font-size:11.5px}
+.teach-session .pause {color:#decfff;background:#322745;border-color:#574279}
+.teach-fields {margin-top:12px}
+.teach-fields .lab-row {margin-bottom:8px}
+.discovery small,.rank-values {font-size:11px;color:#98a5ba}
+.discovery b {font-weight:550;color:#edf0fb}
+.teach-fields>div+div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px}
+.teach-fields>div+div>div {display:grid;align-items:center;grid-template-columns:52px 1fr;gap:3px;text-transform:capitalize;font-size:11.5px}
+.teach-fields .num-field {padding:0 7px;gap:4px;text-transform:none}
+.discovery .tally {border-radius:5px;padding:3px 7px;background:#29233e;font-size:11px}
+.session-empty {margin-top:15px;display:flex;gap:10px;align-items:center;padding:17px 13px;border:1px dashed #373c4f;border-radius:8px;color:#a0abbe}
+.evidence {display:flex;gap:10px;align-items:center;background:#171c25;padding:10px 11px;border-radius:7px;cursor:pointer;margin-top:9px;border:1px solid var(--border);overflow-wrap:anywhere}
+.evidence.chosen {background:#201d30;border-color:#40355b}
+.evidence input {accent-color:#b99afc}
+.evidence span>span,.evidence span>small {display:block;margin-top:3px}
+.evidence small {font-weight:400;margin-left:4px}
+.evidence.unsupported {cursor:default}
+.evidence.unsupported small:last-child {color:#e8b784;margin-left:0}
+.discovery summary {cursor:pointer;font-size:11.5px;color:#b9a8e9}
+.discovery summary:hover,.clear-teaching:hover,.discovery .save-discovery:hover {color:white}
+.discovery .previous {margin-top:16px;padding-bottom:8px}
+.clear-teaching,.save-discovery {display:flex;gap:7px;align-items:center;font-weight:500}
+.clear-teaching {margin:12px auto 0;color:#a9b2c4;font-size:11.5px}
+.search-report details {margin-top:8px}
+.hypotheses,.candidate-checks {overflow:auto}
+.hypotheses {margin-top:9px;max-height:42vh}
+.hypotheses.compact {max-height:132px}
+.hypothesis,.discoveries button {width:100%;border:1px solid #2b3241;border-radius:6px;background:#181c27;padding:9px 10px;display:flex;text-align:left;align-items:center;gap:8px;justify-content:space-between}
+.hypothesis+.hypothesis,.discoveries button {margin-top:6px}
+.hypothesis code,.discoveries button {overflow-wrap:anywhere}
+.hypothesis:hover,.discoveries button:hover {background:#222436}
+.hypothesis[aria-pressed=true],.discoveries button[aria-pressed=true] {background:#28203e;border-color:#886bc5}
+.hypothesis[aria-pressed=true] small {color:#dfd2ff}
+.candidate-detail .lab-code {padding-bottom:9px}
+.rank-values {line-height:1.65}
+.candidate-checks {margin-top:11px;max-height:165px}
+.candidate-checks>div {display:flex;gap:8px;align-items:flex-start;padding:7px 0;font-size:11.5px;overflow-wrap:anywhere;line-height:1.65;border-top:1px solid var(--border)}
+.candidate-checks svg {margin-top:2px}
+.candidate-checks .miss svg,.candidate-checks .miss div div:last-child {color:#ffac9f}
+.candidate-checks .pass svg,.candidate-checks .pass div div:last-child {color:#75d9bb}
+.save-discovery {margin-top:10px;font-size:12px}
+.discoveries button {display:grid;grid-template-columns:1fr auto}
+.discoveries code {grid-column:1/-1}
+.discovery .target-picker {border-bottom:0}
+@media(max-height:780px) {
+  .hypotheses.compact {max-height:98px}
+  .search-report,.teach-session,.teach-evidence {padding:12px 0}
+  .studio-tabs {margin-top:10px}
+}
+@media(max-width:1250px) {header .studio-entry span {display:none}}
+@media(max-width:400px) {header .camera-button {margin:0;gap:3px}header .primary {padding:0 6px}}

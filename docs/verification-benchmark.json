@@ -1,0 +1,2400 @@
+{
+  "seed": 4050,
+  "samples": 64,
+  "timeoutMs": 3000,
+  "solverVersion": "5.5.0",
+  "summary": {
+    "formal": {
+      "counts": {
+        "counterexample": 5,
+        "verified": 4,
+        "unsupported": 2,
+        "inconclusive": 1
+      },
+      "timeouts": 0,
+      "replayed": 5,
+      "meanMs": 9.086,
+      "medianMs": 7.5171
+    },
+    "bounded": {
+      "counts": {
+        "violated": 6,
+        "passed": 5,
+        "inconclusive": 1
+      },
+      "timeouts": 0,
+      "replayed": 6,
+      "meanMs": 4.1981,
+      "medianMs": 3.31
+    }
+  },
+  "trials": [
+    {
+      "case": "original order",
+      "method": "formal",
+      "status": "counterexample",
+      "solver": "sat",
+      "reason": "Absolute X displacement must equal final width",
+      "elapsedMs": 10.9635,
+      "tested": 1,
+      "passed": 0,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Residential",
+          "material": "Masonry",
+          "x": 0.0,
+          "z": 0.0,
+          "width": 6.0,
+          "depth": 8.0,
+          "height": 10.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "original order",
+      "method": "bounded",
+      "status": "violated",
+      "solver": "not run",
+      "reason": "Absolute X displacement must equal final width",
+      "elapsedMs": 0.3836,
+      "tested": 1,
+      "passed": 0,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Residential",
+          "material": "Masonry",
+          "x": -60.0,
+          "z": -50.0,
+          "width": 6.0,
+          "depth": 8.0,
+          "height": 10.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "reverse order",
+      "method": "formal",
+      "status": "verified",
+      "solver": "unsat",
+      "reason": "Z3 excluded execution failures and requirement violations throughout the declared domain.",
+      "elapsedMs": 7.3887,
+      "tested": 0,
+      "passed": 0,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "reverse order",
+      "method": "bounded",
+      "status": "passed",
+      "solver": "not run",
+      "reason": "All declared samples passed. Unsampled inputs remain unchecked.",
+      "elapsedMs": 5.0245,
+      "tested": 64,
+      "passed": 64,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "too wide",
+      "method": "formal",
+      "status": "counterexample",
+      "solver": "sat",
+      "reason": "Execution failed. DOUBLE_WIDTH \u00b7 A, step 1: width = 62.0 (Input should be less than or equal to 60)",
+      "elapsedMs": 7.2601,
+      "tested": 1,
+      "passed": 0,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            31
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Skyscraper",
+          "material": "Glass",
+          "x": 0.0,
+          "z": 0.0,
+          "width": 31.0,
+          "depth": 8.0,
+          "height": 10.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "too wide",
+      "method": "bounded",
+      "status": "violated",
+      "solver": "not run",
+      "reason": "Execution failed. DOUBLE_WIDTH \u00b7 A, step 1: width = 62.0 (Input should be less than or equal to 60)",
+      "elapsedMs": 0.2657,
+      "tested": 2,
+      "passed": 1,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            31
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Commercial",
+          "material": "Composite",
+          "x": 60.0,
+          "z": 50.0,
+          "width": 31.0,
+          "depth": 34.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "outside district coordinate range",
+      "method": "formal",
+      "status": "counterexample",
+      "solver": "sat",
+      "reason": "Execution failed. MOVE_BY_WIDTH \u00b7 A, step 1: x = 232.0 (Input should be less than or equal to 230)",
+      "elapsedMs": 7.6455,
+      "tested": 1,
+      "passed": 0,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            210,
+            228
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Skyscraper",
+          "material": "Glass",
+          "x": 218.0,
+          "z": 0.0,
+          "width": 7.0,
+          "depth": 8.0,
+          "height": 10.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "outside district coordinate range",
+      "method": "bounded",
+      "status": "violated",
+      "solver": "not run",
+      "reason": "Execution failed. MOVE_BY_WIDTH \u00b7 A, step 1: x = 288.0 (Input should be less than or equal to 230)",
+      "elapsedMs": 0.3335,
+      "tested": 2,
+      "passed": 1,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            210,
+            228
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Commercial",
+          "material": "Composite",
+          "x": 228.0,
+          "z": 50.0,
+          "width": 30.0,
+          "depth": 34.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "decimal factor",
+      "method": "formal",
+      "status": "unsupported",
+      "solver": "not run",
+      "reason": "Z3 supports exact dyadic constants and reciprocals through 1/64.",
+      "elapsedMs": 4.7969,
+      "tested": 0,
+      "passed": 0,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.1
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "decimal factor",
+      "method": "bounded",
+      "status": "passed",
+      "solver": "not run",
+      "reason": "All declared samples passed. Unsampled inputs remain unchecked.",
+      "elapsedMs": 4.8593,
+      "tested": 64,
+      "passed": 64,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.1
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "empty category",
+      "method": "formal",
+      "status": "inconclusive",
+      "solver": "unsat",
+      "reason": "A mandatory requirement has empty scope. Choose matching roles or categories.",
+      "elapsedMs": 6.9017,
+      "tested": 0,
+      "passed": 0,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Commercial"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "empty category",
+      "method": "bounded",
+      "status": "inconclusive",
+      "solver": "not run",
+      "reason": "A mandatory requirement was never exercised.",
+      "elapsedMs": 5.1176,
+      "tested": 64,
+      "passed": 64,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Commercial"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 1,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "clearance before repair",
+      "method": "formal",
+      "status": "counterexample",
+      "solver": "sat",
+      "reason": "Minimum edge-to-edge clearance",
+      "elapsedMs": 8.7347,
+      "tested": 1,
+      "passed": 0,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            30,
+            30
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.5
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Residential",
+          "material": "Masonry",
+          "x": 0.0,
+          "z": 0.0,
+          "width": 20.0,
+          "depth": 8.0,
+          "height": 10.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        },
+        {
+          "id": "B",
+          "name": "Probe B",
+          "category": "Residential",
+          "material": "Masonry",
+          "x": 30.0,
+          "z": 0.0,
+          "width": 20.0,
+          "depth": 8.0,
+          "height": 10.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "clearance before repair",
+      "method": "bounded",
+      "status": "violated",
+      "solver": "not run",
+      "reason": "Minimum edge-to-edge clearance",
+      "elapsedMs": 0.3937,
+      "tested": 2,
+      "passed": 1,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            30,
+            30
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.5
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Commercial",
+          "material": "Composite",
+          "x": 0.0,
+          "z": 0.0,
+          "width": 20.0,
+          "depth": 34.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        },
+        {
+          "id": "B",
+          "name": "Probe B",
+          "category": "Commercial",
+          "material": "Composite",
+          "x": 30.0,
+          "z": 0.0,
+          "width": 20.0,
+          "depth": 34.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "rotated footprints",
+      "method": "formal",
+      "status": "unsupported",
+      "solver": "not run",
+      "reason": "Symbolic footprints require a zero-rotation domain and no rotation steps.",
+      "elapsedMs": 5.8583,
+      "tested": 0,
+      "passed": 0,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            1,
+            30
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            30,
+            30
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.5
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "rotated footprints",
+      "method": "bounded",
+      "status": "violated",
+      "solver": "not run",
+      "reason": "Minimum edge-to-edge clearance",
+      "elapsedMs": 0.4643,
+      "tested": 2,
+      "passed": 1,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            1,
+            30
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            30,
+            30
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.5
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Commercial",
+          "material": "Composite",
+          "x": 0.0,
+          "z": 50.0,
+          "width": 30.0,
+          "depth": 34.0,
+          "height": 90.0,
+          "rotation": 30.0,
+          "color": "#7296ae"
+        },
+        {
+          "id": "B",
+          "name": "Probe B",
+          "category": "Commercial",
+          "material": "Composite",
+          "x": 30.0,
+          "z": 50.0,
+          "width": 30.0,
+          "depth": 34.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "discovered order",
+      "method": "formal",
+      "status": "verified",
+      "solver": "unsat",
+      "reason": "Z3 excluded execution failures and requirement violations throughout the declared domain.",
+      "elapsedMs": 7.2908,
+      "tested": 0,
+      "passed": 0,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 1,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 0,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "discovered order",
+      "method": "bounded",
+      "status": "passed",
+      "solver": "not run",
+      "reason": "All declared samples passed. Unsampled inputs remain unchecked.",
+      "elapsedMs": 5.2989,
+      "tested": 64,
+      "passed": 64,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            30
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            -60,
+            60
+          ],
+          "z": [
+            -50,
+            50
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 2.0
+              }
+            }
+          },
+          "name": "DOUBLE_WIDTH",
+          "origin": 1,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "BUILDING_WIDTH"
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": 0.0
+            }
+          },
+          "name": "MOVE_BY_WIDTH",
+          "origin": 0,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "protected expansion",
+      "method": "formal",
+      "status": "verified",
+      "solver": "unsat",
+      "reason": "Z3 excluded execution failures and requirement violations throughout the declared domain.",
+      "elapsedMs": 12.0102,
+      "tested": 0,
+      "passed": 0,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            30,
+            30
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.5
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "CONSTANT",
+              "value": -5.0
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": -0.0
+            }
+          },
+          "name": "Adjust x",
+          "origin": null,
+          "ids": [
+            "A"
+          ]
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "protected expansion",
+      "method": "bounded",
+      "status": "passed",
+      "solver": "not run",
+      "reason": "All declared samples passed. Unsampled inputs remain unchecked.",
+      "elapsedMs": 16.5361,
+      "tested": 64,
+      "passed": 64,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            30,
+            30
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.5
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "CONSTANT",
+              "value": -5.0
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": -0.0
+            }
+          },
+          "name": "Adjust x",
+          "origin": null,
+          "ids": [
+            "A"
+          ]
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "compressed separation",
+      "method": "formal",
+      "status": "counterexample",
+      "solver": "sat",
+      "reason": "Minimum edge-to-edge clearance",
+      "elapsedMs": 13.6033,
+      "tested": 1,
+      "passed": 0,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            25,
+            30
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.5
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "CONSTANT",
+              "value": -5.0
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": -0.0
+            }
+          },
+          "name": "Adjust x",
+          "origin": null,
+          "ids": [
+            "A"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Residential",
+          "material": "Masonry",
+          "x": 0.0,
+          "z": 0.0,
+          "width": 20.0,
+          "depth": 8.0,
+          "height": 10.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        },
+        {
+          "id": "B",
+          "name": "Probe B",
+          "category": "Residential",
+          "material": "Masonry",
+          "x": 25.0,
+          "z": 0.0,
+          "width": 20.0,
+          "depth": 8.0,
+          "height": 10.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "compressed separation",
+      "method": "bounded",
+      "status": "violated",
+      "solver": "not run",
+      "reason": "Minimum edge-to-edge clearance",
+      "elapsedMs": 1.7607,
+      "tested": 5,
+      "passed": 4,
+      "replayed": true,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            25,
+            30
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.5
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        },
+        {
+          "program": {
+            "op": "MOVE",
+            "x": {
+              "op": "CONSTANT",
+              "value": -5.0
+            },
+            "z": {
+              "op": "CONSTANT",
+              "value": -0.0
+            }
+          },
+          "name": "Adjust x",
+          "origin": null,
+          "ids": [
+            "A"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "id": "A",
+          "name": "Probe A",
+          "category": "Skyscraper",
+          "material": "Glass",
+          "x": 0.0,
+          "z": 0.0,
+          "width": 17.0,
+          "depth": 24.0,
+          "height": 66.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        },
+        {
+          "id": "B",
+          "name": "Probe B",
+          "category": "Skyscraper",
+          "material": "Glass",
+          "x": 26.0,
+          "z": 0.0,
+          "width": 20.0,
+          "depth": 14.0,
+          "height": 70.0,
+          "rotation": 0.0,
+          "color": "#7296ae"
+        }
+      ]
+    },
+    {
+      "case": "fixed centres",
+      "method": "formal",
+      "status": "verified",
+      "solver": "unsat",
+      "reason": "Z3 excluded execution failures and requirement violations throughout the declared domain.",
+      "elapsedMs": 16.5788,
+      "tested": 0,
+      "passed": 0,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            30,
+            30
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.25
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    },
+    {
+      "case": "fixed centres",
+      "method": "bounded",
+      "status": "passed",
+      "solver": "not run",
+      "reason": "All declared samples passed. Unsampled inputs remain unchecked.",
+      "elapsedMs": 9.9392,
+      "tested": 64,
+      "passed": 64,
+      "replayed": false,
+      "domains": [
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            0,
+            0
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        },
+        {
+          "height": [
+            10,
+            90
+          ],
+          "width": [
+            6,
+            20
+          ],
+          "depth": [
+            8,
+            34
+          ],
+          "x": [
+            30,
+            30
+          ],
+          "z": [
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0
+          ],
+          "categories": [
+            "Residential",
+            "Commercial",
+            "Skyscraper"
+          ]
+        }
+      ],
+      "program": [
+        {
+          "program": {
+            "op": "SET_WIDTH",
+            "value": {
+              "op": "MULTIPLY",
+              "left": {
+                "op": "BUILDING_WIDTH"
+              },
+              "right": {
+                "op": "CONSTANT",
+                "value": 1.25
+              }
+            }
+          },
+          "name": "EXPAND_WIDTH",
+          "origin": 0,
+          "ids": null
+        }
+      ],
+      "counterexample": []
+    }
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "seed": 4050,
+  "tasks": 30,
+  "initial_hypotheses": {
+    "n": 30,
+    "mean": 27.3,
+    "median": 26.5
+  },
+  "limits": {
+    "candidates": 384,
+    "checks": 6144,
+    "states_per_call": 40,
+    "questions": 8
+  },
+  "random": {
+    "questions_all_sessions": {
+      "n": 30,
+      "mean": 2.4667,
+      "median": 2.0
+    },
+    "questions_exact_sessions": {
+      "n": 17,
+      "mean": 2.7647,
+      "median": 2
+    },
+    "answered": 74,
+    "eliminated": 768,
+    "eliminated_per_answer": 10.3784,
+    "exact_recoveries": 17,
+    "unresolved": 13,
+    "no_useful_question": 13,
+    "question_limit": 0,
+    "generation_ms": {
+      "n": 74,
+      "mean": 24.1697,
+      "median": 17.2526
+    },
+    "all_proposal_calls_ms": {
+      "n": 87,
+      "mean": 20.962,
+      "median": 15.6875
+    }
+  },
+  "information_gain": {
+    "questions_all_sessions": {
+      "n": 30,
+      "mean": 1.6333,
+      "median": 1.0
+    },
+    "questions_exact_sessions": {
+      "n": 17,
+      "mean": 1.9412,
+      "median": 2
+    },
+    "answered": 49,
+    "eliminated": 768,
+    "eliminated_per_answer": 15.6735,
+    "exact_recoveries": 17,
+    "unresolved": 13,
+    "no_useful_question": 13,
+    "question_limit": 0,
+    "generation_ms": {
+      "n": 49,
+      "mean": 22.8149,
+      "median": 17.1231
+    },
+    "all_proposal_calls_ms": {
+      "n": 62,
+      "mean": 18.611,
+      "median": 14.3902
+    }
+  },
+  "trials": [
+    {
+      "rule": "SET_HEIGHT(44)",
+      "initial": 19,
+      "random": {
+        "status": "exact",
+        "answers": 4,
+        "eliminated": 18,
+        "latency_ms": [
+          17.274,
+          15.4556,
+          11.1304,
+          9.6016
+        ]
+      },
+      "information_gain": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 18,
+        "latency_ms": [
+          16.9419
+        ]
+      }
+    },
+    {
+      "rule": "SET_HEIGHT(height + 7)",
+      "initial": 19,
+      "information_gain": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 18,
+        "latency_ms": [
+          17.6243,
+          2.9355
+        ]
+      },
+      "random": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 18,
+        "latency_ms": [
+          16.6255,
+          13.7123
+        ]
+      }
+    },
+    {
+      "rule": "SET_HEIGHT(height \u00d7 2)",
+      "initial": 18,
+      "random": {
+        "status": "exact",
+        "answers": 4,
+        "eliminated": 17,
+        "latency_ms": [
+          16.3601,
+          12.9473,
+          10.4911,
+          7.3187
+        ]
+      },
+      "information_gain": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 17,
+        "latency_ms": [
+          17.1231
+        ]
+      }
+    },
+    {
+      "rule": "SET_HEIGHT(height \u00f7 2)",
+      "initial": 18,
+      "information_gain": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 17,
+        "latency_ms": [
+          17.9591,
+          2.5505
+        ]
+      },
+      "random": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 17,
+        "latency_ms": [
+          22.8179,
+          14.2947
+        ]
+      }
+    },
+    {
+      "rule": "SET_HEIGHT(width)",
+      "initial": 17,
+      "random": {
+        "status": "exact",
+        "answers": 3,
+        "eliminated": 16,
+        "latency_ms": [
+          15.6875,
+          13.0672,
+          8.4545
+        ]
+      },
+      "information_gain": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 16,
+        "latency_ms": [
+          21.6016,
+          3.5189
+        ]
+      }
+    },
+    {
+      "rule": "SET_WIDTH(45)",
+      "initial": 20,
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 3,
+        "eliminated": 10,
+        "latency_ms": [
+          18.0136,
+          14.1393,
+          12.8177,
+          7.706
+        ]
+      },
+      "random": {
+        "status": "no_useful_question",
+        "answers": 3,
+        "eliminated": 10,
+        "latency_ms": [
+          17.226,
+          14.1194,
+          13.2637,
+          8.0955
+        ]
+      }
+    },
+    {
+      "rule": "SET_WIDTH(width + 5)",
+      "initial": 19,
+      "random": {
+        "status": "exact",
+        "answers": 3,
+        "eliminated": 18,
+        "latency_ms": [
+          17.2329,
+          15.4272,
+          10.6925
+        ]
+      },
+      "information_gain": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 18,
+        "latency_ms": [
+          20.1703,
+          2.9027
+        ]
+      }
+    },
+    {
+      "rule": "SET_WIDTH(width \u00d7 2)",
+      "initial": 16,
+      "information_gain": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 15,
+        "latency_ms": [
+          15.6075
+        ]
+      },
+      "random": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 15,
+        "latency_ms": [
+          12.6557
+        ]
+      }
+    },
+    {
+      "rule": "SET_WIDTH(width \u00f7 2)",
+      "initial": 18,
+      "random": {
+        "status": "exact",
+        "answers": 3,
+        "eliminated": 17,
+        "latency_ms": [
+          18.9487,
+          12.7736,
+          12.1806
+        ]
+      },
+      "information_gain": {
+        "status": "exact",
+        "answers": 3,
+        "eliminated": 17,
+        "latency_ms": [
+          19.6252,
+          14.4317,
+          11.741
+        ]
+      }
+    },
+    {
+      "rule": "SET_WIDTH(depth)",
+      "initial": 17,
+      "information_gain": {
+        "status": "exact",
+        "answers": 5,
+        "eliminated": 16,
+        "latency_ms": [
+          16.1947,
+          11.8058,
+          8.1545,
+          7.2955,
+          3.7007
+        ]
+      },
+      "random": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 16,
+        "latency_ms": [
+          13.2373,
+          9.9567
+        ]
+      }
+    },
+    {
+      "rule": "SET_DEPTH(34)",
+      "initial": 19,
+      "random": {
+        "status": "exact",
+        "answers": 6,
+        "eliminated": 18,
+        "latency_ms": [
+          17.5985,
+          13.2126,
+          10.9633,
+          8.1495,
+          5.4208,
+          3.186
+        ]
+      },
+      "information_gain": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 18,
+        "latency_ms": [
+          17.2752
+        ]
+      }
+    },
+    {
+      "rule": "SET_DEPTH(depth + 5)",
+      "initial": 20,
+      "information_gain": {
+        "status": "exact",
+        "answers": 3,
+        "eliminated": 19,
+        "latency_ms": [
+          24.3655,
+          14.3487,
+          2.2725
+        ]
+      },
+      "random": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 19,
+        "latency_ms": [
+          16.8519
+        ]
+      }
+    },
+    {
+      "rule": "SET_DEPTH(depth \u00d7 2)",
+      "initial": 18,
+      "random": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 17,
+        "latency_ms": [
+          13.8268,
+          12.4643
+        ]
+      },
+      "information_gain": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 17,
+        "latency_ms": [
+          19.5704,
+          12.3283
+        ]
+      }
+    },
+    {
+      "rule": "SET_DEPTH(depth \u00f7 2)",
+      "initial": 18,
+      "information_gain": {
+        "status": "exact",
+        "answers": 4,
+        "eliminated": 17,
+        "latency_ms": [
+          15.2232,
+          12.4592,
+          13.6586,
+          7.1557
+        ]
+      },
+      "random": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 17,
+        "latency_ms": [
+          15.9698,
+          15.2768
+        ]
+      }
+    },
+    {
+      "rule": "SET_DEPTH(height)",
+      "initial": 17,
+      "random": {
+        "status": "exact",
+        "answers": 2,
+        "eliminated": 16,
+        "latency_ms": [
+          17.2723,
+          10.7388
+        ]
+      },
+      "information_gain": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 16,
+        "latency_ms": [
+          15.0582
+        ]
+      }
+    },
+    {
+      "rule": "SET_POSITION(104, z)",
+      "initial": 37,
+      "information_gain": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 36,
+        "latency_ms": [
+          39.9223
+        ]
+      },
+      "random": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 36,
+        "latency_ms": [
+          38.0476
+        ]
+      }
+    },
+    {
+      "rule": "MOVE(-7, 0)",
+      "initial": 38,
+      "random": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 36,
+        "latency_ms": [
+          46.2449,
+          2.2732
+        ]
+      },
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 36,
+        "latency_ms": [
+          44.5131,
+          2.1509
+        ]
+      }
+    },
+    {
+      "rule": "SET_POSITION(x \u00d7 2, z)",
+      "initial": 33,
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 2,
+        "eliminated": 31,
+        "latency_ms": [
+          33.5815,
+          6.1354,
+          2.0064
+        ]
+      },
+      "random": {
+        "status": "no_useful_question",
+        "answers": 3,
+        "eliminated": 31,
+        "latency_ms": [
+          30.1861,
+          23.7,
+          18.0897,
+          2.2181
+        ]
+      }
+    },
+    {
+      "rule": "SET_POSITION(x \u00f7 2, z)",
+      "initial": 37,
+      "random": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 35,
+        "latency_ms": [
+          44.0369,
+          2.1908
+        ]
+      },
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 35,
+        "latency_ms": [
+          49.2799,
+          2.382
+        ]
+      }
+    },
+    {
+      "rule": "MOVE(width, 0)",
+      "initial": 36,
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 34,
+        "latency_ms": [
+          39.7856,
+          2.2084
+        ]
+      },
+      "random": {
+        "status": "no_useful_question",
+        "answers": 3,
+        "eliminated": 34,
+        "latency_ms": [
+          43.4652,
+          34.912,
+          3.1489,
+          2.3934
+        ]
+      }
+    },
+    {
+      "rule": "SET_POSITION(x, 92)",
+      "initial": 38,
+      "random": {
+        "status": "exact",
+        "answers": 4,
+        "eliminated": 37,
+        "latency_ms": [
+          68.9721,
+          42.2616,
+          20.1955,
+          34.7105
+        ]
+      },
+      "information_gain": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 37,
+        "latency_ms": [
+          39.3393
+        ]
+      }
+    },
+    {
+      "rule": "MOVE(0, -5)",
+      "initial": 36,
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 34,
+        "latency_ms": [
+          51.5517,
+          2.1201
+        ]
+      },
+      "random": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 34,
+        "latency_ms": [
+          49.2299,
+          2.4576
+        ]
+      }
+    },
+    {
+      "rule": "SET_POSITION(x, z \u00d7 2)",
+      "initial": 34,
+      "random": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 32,
+        "latency_ms": [
+          36.7074,
+          2.0576
+        ]
+      },
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 32,
+        "latency_ms": [
+          48.3774,
+          1.9917
+        ]
+      }
+    },
+    {
+      "rule": "SET_POSITION(x, z \u00f7 2)",
+      "initial": 38,
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 36,
+        "latency_ms": [
+          49.698,
+          2.9739
+        ]
+      },
+      "random": {
+        "status": "no_useful_question",
+        "answers": 2,
+        "eliminated": 36,
+        "latency_ms": [
+          51.7768,
+          46.3956,
+          2.0735
+        ]
+      }
+    },
+    {
+      "rule": "MOVE(0, depth)",
+      "initial": 35,
+      "random": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 33,
+        "latency_ms": [
+          39.6331,
+          2.7399
+        ]
+      },
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 33,
+        "latency_ms": [
+          42.2925,
+          2.3619
+        ]
+      }
+    },
+    {
+      "rule": "ROTATE(94 \u2212 rotation)",
+      "initial": 38,
+      "information_gain": {
+        "status": "exact",
+        "answers": 1,
+        "eliminated": 37,
+        "latency_ms": [
+          39.8115
+        ]
+      },
+      "random": {
+        "status": "exact",
+        "answers": 5,
+        "eliminated": 37,
+        "latency_ms": [
+          38.6447,
+          35.3666,
+          23.9894,
+          20.283,
+          13.7971
+        ]
+      }
+    },
+    {
+      "rule": "ROTATE(5)",
+      "initial": 37,
+      "random": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 35,
+        "latency_ms": [
+          48.7175,
+          2.0277
+        ]
+      },
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 35,
+        "latency_ms": [
+          46.7213,
+          2.0579
+        ]
+      }
+    },
+    {
+      "rule": "ROTATE((rotation \u00d7 2) \u2212 rotation)",
+      "initial": 36,
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 34,
+        "latency_ms": [
+          49.4368,
+          2.0154
+        ]
+      },
+      "random": {
+        "status": "no_useful_question",
+        "answers": 3,
+        "eliminated": 34,
+        "latency_ms": [
+          44.8712,
+          48.1582,
+          26.5787,
+          2.2798
+        ]
+      }
+    },
+    {
+      "rule": "ROTATE((rotation \u00f7 2) \u2212 rotation)",
+      "initial": 36,
+      "random": {
+        "status": "no_useful_question",
+        "answers": 3,
+        "eliminated": 34,
+        "latency_ms": [
+          48.737,
+          52.7227,
+          30.038,
+          2.0283
+        ]
+      },
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 34,
+        "latency_ms": [
+          62.1359,
+          2.7658
+        ]
+      }
+    },
+    {
+      "rule": "ROTATE(height)",
+      "initial": 37,
+      "information_gain": {
+        "status": "no_useful_question",
+        "answers": 1,
+        "eliminated": 35,
+        "latency_ms": [
+          44.7755,
+          3.2108
+        ]
+      },
+      "random": {
+        "status": "no_useful_question",
+        "answers": 4,
+        "eliminated": 35,
+        "latency_ms": [
+          45.9523,
+          46.5914,
+          38.821,
+          19.6889,
+          2.3047
+        ]
+      }
+    }
+  ]
+}

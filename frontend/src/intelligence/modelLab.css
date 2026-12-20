@@ -1,0 +1,86 @@
+.model-lab {
+  margin-top:13px;
+  border:1px solid #39324e;
+  border-radius:8px;
+  background:linear-gradient(125deg,#211c32,#171825 85%);
+  color:#c8cedf;
+  font-variant-numeric:tabular-nums;
+}
+.ml-toggle,.ml-link,.ml-scrub,.ml-cards button,.ml-scrub button {display:flex;align-items:center}
+.ml-toggle {width:100%;padding:10px 11px;gap:8px;text-align:left;font-weight:550;color:#eee8ff}
+.ml-toggle svg,.ml-toggle span,.ml-link,.ml-features code {color:var(--violet)}
+.ml-toggle span {margin-left:auto;font-size:11px}
+.ml-toggle[aria-expanded=true] svg:last-child {transform:rotate(180deg)}
+.ml-toggle:hover,.ml-link:hover:not(:disabled),.ml-scrub button:hover {color:white}
+.ml-body {border-top:1px solid #383347;padding:0 11px 8px;background:#141722;border-radius:0 0 8px 8px}
+.ml-body p,.ml-features,.ml-facts,.ml-validation,.ml-table,.ml-scrub {font-size:11px}
+.ml-body p {margin-top:7px;line-height:1.45;color:#adb6ca;overflow-wrap:anywhere}
+.ml-body p.ml-message {color:#e2c49b}
+.ml-body .lab-row {min-height:28px;margin-top:6px}
+.ml-body h3 {color:#abb6ce;font-size:10px;letter-spacing:1px}
+.ml-body .lab-tabs {margin-top:3px}
+.ml-body .ml-link {gap:5px;font-size:11.5px;font-weight:500}
+.ml-link svg,.ml-cards svg,.ml-scrub svg {width:14px;height:14px}
+.ml-model {padding-bottom:10px;border-bottom:1px solid var(--border)}
+.ml-model .lab-row {justify-content:space-between}
+.ml-model .lab-row b {overflow-wrap:anywhere}
+.ml-model small,.ml-results .ml-facts span:last-child b,.ml-cards .verified svg {color:#75d9bb}
+.ml-model small {display:flex;align-items:center;gap:5px}
+.ml-model small:before {content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.ml-facts {display:flex;gap:6px;color:#acb6c8;justify-content:space-between;margin:7px 0}
+.ml-facts b {display:block;font-size:13px;color:#e2e7f3}
+.ml-model summary {font-size:11px}
+.ml-validation {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:5px}
+.ml-validation dt {color:#b0b9cc}
+.ml-validation dd {font-size:12px;color:#efeaff}
+.ml-features {margin-top:8px;max-height:115px;overflow-y:auto;padding-right:4px}
+.ml-features>div {display:grid;grid-template-columns:55% 1fr 55px;align-items:center;gap:6px;padding:4px 0}
+.ml-features code {overflow-wrap:anywhere;user-select:text}
+.ml-features i {background:#2a293c;height:4px}
+.ml-features i span {display:block;background:#b392ef;height:100%}
+.ml-features>div>span {text-align:right}
+.ml-results {border-top:1px solid var(--border);margin-top:10px}
+.ml-table>div,.ml-table button {
+  display:grid;
+  grid-template-columns:1.06fr .94fr 1fr 1fr;
+  align-items:center;
+  width:100%;
+  padding:5px 6px;
+  gap:3px;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+.ml-table>div {color:#a5b0c3;font-size:10.5px}
+.ml-table span:first-child,.ml-table button b {text-align:left}
+.ml-table button {border-radius:5px;min-height:27px;margin-bottom:2px}
+.ml-table button:hover {background:#1d2030}
+.ml-table button[aria-pressed=true] {background:#29223e;box-shadow:inset 0 0 0 1px #52416c}
+.ml-table button[aria-pressed=true] b {color:#d1bafe}
+.ml-results .ml-facts {margin:10px 0 4px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.ml-cards {display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin-top:3px}
+.ml-cards button {
+  background:#0f131c;
+  text-align:left;
+  border:1px solid #272d3c;
+  border-radius:5px;
+  gap:8px;
+  padding:6px;
+  font-size:11px;
+  color:#b9c2d3;
+}
+.ml-cards button:hover {border-color:#64537f}
+.ml-cards button[aria-current=step] {background:#122932;border-color:#317786;color:#d6f8fd}
+.ml-cards button span {text-align:center;width:23px;color:#a1aec2;flex-shrink:0}
+.ml-replay.ml .ml-cards button span,.ml-replay.ml h3 {color:var(--violet)}
+.ml-cards button[aria-current=step] span {color:var(--accent)}
+.ml-cards code {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex:1;min-width:0}
+.ml-cards button[aria-current=step] code {white-space:normal;overflow-wrap:anywhere;user-select:text}
+.ml-cards .rejected svg {color:#cd918f}
+.ml-scrub {gap:8px;margin-top:4px;color:#abb8ca}
+.ml-scrub input {flex:1;min-width:0;accent-color:var(--accent);height:20px}
+.ml-scrub button {width:24px;height:26px;justify-content:center}
+@media(max-height:780px) {
+  .ml-toggle {padding-top:8px;padding-bottom:8px}
+  .ml-cards button {padding:4px}
+  .ml-body .lab-row {margin-top:4px;min-height:25px}
+}
