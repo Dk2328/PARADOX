@@ -30,3 +30,8 @@
 - [x] Review licensing, authorship, visibility and repository destination. Approve publication before pushing.
 - [ ] Test the Linux image and provider limits. Verify the deployed URL and session separation before posting any links.
 - [ ] If target hardware or a clean computer becomes available, document those results separately.
+- [x] GitHub repository https://github.com/Dk2328/PARADOX created with the approved description. Remote main matched 046cadd and v1.0.0 matched ec300d4 after the atomic push.
+- [x] Independently verified public main, original tag, license and repository contents. No published release was visible. Preserved the original snapshot and prepared a licensed patch release.
+- [x] Completed the redesigned engineering README draft, resume and LinkedIn drafts, and 14 vector illustrations using the existing implementation and walkthrough.
+- [x] Saved nine benchmark graphics, a new academic title page, unsigned preliminary templates and a separate portfolio folder. The original 27-page edition and verified v1.0.0 package are unchanged.
+- [x] Assembled the new A4 report in Word. Checked the first PDF and identified sparse final pages for editorial correction. Prepared v1.0.1 licensing notes, system diagram and walkthrough.

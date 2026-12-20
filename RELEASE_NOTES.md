@@ -1,4 +1,10 @@
-# PARADOX v1.0.0 · Local portfolio release
+# PARADOX v1.0.1 · Licensed source release
+
+This patch packages the approved [MIT license](LICENSE) with the source. It retains the [third-party notices](THIRD_PARTY_NOTICES.md), adds a system diagram and the recorded demonstration, and reorganises the README around the reasoning workflow. Application code, model parameters and benchmark measurements are unchanged. The [acceptance record](FINAL_TEST_REPORT.md) describes the tested application in v1.0.0.
+
+The original tag `v1.0.0` still identifies `ec300d4`. Its archived ZIP predates the LICENSE file. Use v1.0.1 for a self-contained licensed distribution. The API and private frontend package keep their existing internal identifiers.
+
+## v1.0.0 · Local portfolio release
 
 **Teach it. Break it. Let intelligence rebuild it.**
 

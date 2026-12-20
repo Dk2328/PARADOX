@@ -52,6 +52,7 @@ private/
 *.tar.gz
 *.7z
 *.webm
+!docs/PARADOX-flagship.webm
 *.mp4
 *.docx
 *.pdf
