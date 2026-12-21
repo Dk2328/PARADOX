@@ -18,6 +18,6 @@ The [browser notices](frontend/public/third-party-notices.txt) cover the 69 non-
 
 ## Project ownership and disclosure
 
-OpenAI Codex assisted with implementation, tests, reports and release preparation. Review authorship, publication permissions and applicable academic requirements before submitting or publishing.
+AI-assisted engineering tools were used during development, testing, documentation and release preparation. The application's core intelligence operates independently without external language model APIs. Applicable academic and professional disclosure requirements remain in effect.
 
 The owner licenses original PARADOX work, including the original work in the v1.0.0 snapshot, under the [MIT License](LICENSE). The immutable v1.0.0 archive predates this notice. Include the copyright and permission notice with copies or substantial portions of the software. Third-party terms remain in effect. This inventory documents a metadata and notice review. It cannot establish complete legal clearance.
