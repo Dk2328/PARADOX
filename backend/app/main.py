@@ -128,9 +128,10 @@ def create_app(db_path: Path) -> FastAPI:
     app.include_router(program_routes(store))
     app.include_router(intelligence_routes(store))
     app.include_router(composition_routes(store, library))
-    app.include_router(paradox_routes(store, library, archive))
-    app.include_router(repair_routes(store, library, archive, repairs))
-    app.include_router(verification_routes(store, library, archive, repairs, certificates))
+    pools = app.state.worker_pools = []
+    app.include_router(paradox_routes(store, library, archive, pools=pools))
+    app.include_router(repair_routes(store, library, archive, repairs, pools=pools))
+    app.include_router(verification_routes(store, library, archive, repairs, certificates, pools=pools))
     # A compiled UI and the API can share one loopback port. In development,
     # Vite proxies /api instead, so a frontend build is optional for API tests.
     dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"

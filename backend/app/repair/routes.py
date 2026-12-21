@@ -25,9 +25,11 @@ class Compare(Record):
     ids: list[Identifier] = Field(min_length=2,max_length=4)
 
 
-def repair_routes(store,library,archive,repairs):
+def repair_routes(store,library,archive,repairs, *, pools=None):
     router=APIRouter(prefix="/api/repairs",tags=["Repair Multiverse"])
     workers=Workers(repairs)
+    if pools is not None:
+        pools.append(workers)
     item="/runs/{key}/candidates/{cid}"
 
     def prepare(data):

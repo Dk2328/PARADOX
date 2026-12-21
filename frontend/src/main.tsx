@@ -12,7 +12,8 @@ class Boundary extends Component<{children: ReactNode}> {
     if (this.state.error) return <main className="fatal">
       <h1>Workspace stopped</h1><p>{this.state.error}</p>
       <p>Check WebGL 2 and browser hardware acceleration, then reload the workspace.</p>
-      <button onClick={()=>location.reload()}>Reload</button></main>
+      <button onClick={()=>location.reload()}>Reload</button>
+      <a style={{color:'#80deed'}} href="https://dk2328.github.io/PARADOX/#showcase">Open the preview without WebGL</a></main>
     return this.props.children
   }
 }

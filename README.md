@@ -6,9 +6,9 @@ PARADOX is an AI reasoning platform that learns executable programs from example
 
 ![Harbor District, the interactive 3D environment for teaching and testing programs](docs/release-harbor.png)
 
-**[Start the demo](https://dk2328.github.io/PARADOX/)** · [Open Harbor District](https://paradox-harbor-demo.onrender.com/) · [Watch the 67-second walkthrough](https://raw.githubusercontent.com/Dk2328/PARADOX/v1.0.1/docs/PARADOX-flagship.webm) · [Release v1.0.2](https://github.com/Dk2328/PARADOX/releases/tag/v1.0.2) · [Run locally](#installation-and-startup)
+**[Start the demo](https://dk2328.github.io/PARADOX/)** · [Open Harbor District](https://paradox-harbor-demo.onrender.com/) · [Watch the premium showcase (5:22)](https://dk2328.github.io/PARADOX/#film) · [Release v1.0.3](https://github.com/Dk2328/PARADOX/releases/tag/v1.0.3) · [Run locally](#installation-and-startup)
 
-**First visit** · Choose **Guided demo → Quick experience**. Compare how far the building moves with its final width, then try reversing the two instructions. The free server can sleep and occasionally return a 502. The start page and video work independently of the server. Use a desktop browser with WebGL 2. Both demo slots are temporary, so use sample data only.
+**First visit** · [Try reversing two instructions](https://dk2328.github.io/PARADOX/#showcase) and compare the distance moved with the final width. The preview and film work even when the free server is full or asleep. For live analysis, open Harbor District on a desktop with WebGL 2 and choose **Guided demo → Quick experience**. Use sample data only. **End session** frees your temporary editor for another visitor.
 
 ## When two correct rules fail together
 

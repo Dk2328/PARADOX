@@ -61,6 +61,10 @@ class Workers:
         self.lock = Lock()
         self.jobs = {}
 
+    def running(self):
+        with self.lock:
+            return any(thread.is_alive() for _, _, _, thread in self.jobs.values())
+
     def start(self,report,*,compute=search,record=None):
         job = Job(id=str(uuid4()))
         stop = Event()
@@ -112,9 +116,11 @@ class Workers:
             return job.model_copy()
 
 
-def paradox_routes(store:SceneStore,library:Library,archive:Archive):
+def paradox_routes(store:SceneStore,library:Library,archive:Archive, *, pools=None):
     router = APIRouter(prefix="/api")
     workers = Workers(archive)
+    if pools is not None:
+        pools.append(workers)
 
     @router.get("/constraints")
     def requirements() -> list[Constraint]:

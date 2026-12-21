@@ -10,6 +10,7 @@ import { IntelligenceStudio } from './intelligence/Studio'
 import { CompositionStudio } from './composition/Studio'
 import { ParadoxStudio } from './paradox/Studio'
 import { Tour } from './ui/Tour'
+import { api } from './api'
 
 export function App() {
   const [panel,showPanel] = useState(innerWidth >= 760)
@@ -28,6 +29,30 @@ export function App() {
   const help = ()=>setDialog('help')
 
   useEffect(()=>{
+    const end = document.querySelector<HTMLButtonElement>('#end-demo')
+    if (!loaded || !end) return
+    end.hidden = false
+    const finish = async () => {
+      if (!window.confirm('End this temporary demo in all tabs of this browser? All temporary work will be deleted.')) return
+      end.disabled = true
+      try {
+        await api.end()
+        window.location.replace('https://dk2328.github.io/PARADOX/')
+      } catch (err) {
+        end.disabled = false
+        useEditor.setState({error:(err as Error).message})
+      }
+    }
+    end.addEventListener('click',finish)
+    const events = ['pointerdown','keydown','wheel']
+    events.forEach(name=>window.addEventListener(name,api.interact,{passive:true}))
+    return ()=>{
+      end.removeEventListener('click',finish)
+      events.forEach(name=>window.removeEventListener(name,api.interact))
+    }
+  },[loaded])
+
+  useEffect(()=>{
     if (notice) {
       const timer = window.setTimeout(()=>useEditor.setState({notice:''}),2500)
       return ()=>clearTimeout(timer)
@@ -38,7 +63,7 @@ export function App() {
   }, [selected])
   useEffect(()=>{
     function warn(e:BeforeUnloadEvent) {
-      if (dirty(useEditor.getState())) { e.preventDefault(); e.returnValue = true }
+      if (dirty(useEditor.getState()) && !document.querySelector('#end-demo:disabled')) { e.preventDefault(); e.returnValue = true }
     }
     function keyboard(e:KeyboardEvent) {
       if (document.querySelector('dialog[open]')) return
@@ -92,7 +117,8 @@ export function App() {
     <img src="/paradox.svg" alt="" width="44"/><h1>PARADOX</h1>
     <p role={error?'alert':'status'}>{error || 'Opening Harbor District…'}</p>
     {error && <button className="primary" onClick={()=>void useEditor.getState().init()}>Retry connection</button>}
-    <a style={{color:'#80deed'}} href="https://github.com/Dk2328/PARADOX/releases/tag/v1.0.1" target="_blank" rel="noreferrer">Watch the 67-second walkthrough</a>
+    <a style={{color:'#80deed'}} href="https://dk2328.github.io/PARADOX/#showcase">Try the interactive preview · No session needed</a>
+    <a style={{color:'#80deed'}} href="https://dk2328.github.io/PARADOX/#film">Watch the premium showcase · 5:22</a>
   </main>
   return <main className="studio flex flex-col" inert={busy==='Applying' || busy==='Resetting'}>
     <Header reset={()=>setDialog('reset')} help={help}/>

@@ -13,27 +13,48 @@ nav,footer{justify-content:space-between}
 nav{padding-bottom:22px;border-bottom:1px solid #27364b}
 .brand{font-size:18px;font-weight:750;letter-spacing:.18em;gap:12px}
 a{color:#8fe7f8;text-underline-offset:4px}
-.hero{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:5%;margin:50px 0 24px}
+.hero{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:5%;margin:40px 0 24px}
 h1{font-size:clamp(36px,3.75vw,56px);letter-spacing:-.047em;line-height:1.08;margin:16px 0 18px;text-wrap:balance}
 p{color:#c0ccda;max-width:55ch;margin:12px 0}
 strong{color:#6ae2f4}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:#bba8ff}
-video{width:100%;aspect-ratio:16/10;display:block;object-fit:contain;background:#101b2b;border-radius:12px;border:1px solid #35435b}
+video{width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:#101b2b;border-radius:12px;border:1px solid #35435b}
 figcaption,footer{font-size:14px;color:#a6b7cb}
 figcaption{margin-top:10px}figure{margin:0}
 .actions{gap:14px;margin-top:25px}
 button,.launch{cursor:pointer;font:inherit;font-weight:640;padding:12px 17px;background:#50ddef;border:1px solid #50ddef;color:#071421;border-radius:9px;text-decoration:none}
-button{background:transparent;color:white;border-color:#536378}
+button,.secondary{background:transparent;color:white;border-color:#536378}
+.launch:hover,button:hover{border-color:#baeefa;box-shadow:0 0 0 1px #baeefa}
 :focus-visible{outline:3px solid #d5b7fa;outline-offset:4px}
 button:disabled{opacity:.68;cursor:wait}
-#status{min-height:50px;font-size:14px;color:#b6c9da;text-wrap:pretty}
+#status{min-height:44px;font-size:14px;color:#b6c9da;text-wrap:pretty}
+#check{font-size:14px;font-weight:500;padding:8px 0;color:#8fe7f8;border:none;text-decoration:underline;text-underline-offset:4px;box-shadow:none}
+#showcase{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:28px;padding:clamp(16px,3vw,36px);background:linear-gradient(115deg,#121e32,#0b1825);border:1px solid #30435b;border-radius:16px;margin:24px 0 35px;scroll-margin-top:16px}
+#showcase h2{font-size:clamp(22px,2.2vw,30px);line-height:1.2;letter-spacing:-.022em;margin:10px 0}
+label,.measure{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:15px;font-weight:600}
+label{margin-top:20px}
+input{display:block;width:100%;margin:0;height:40px;cursor:pointer;accent-color:#6ae2f4}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.order button{padding:11px 5px;font-size:14px}
+[aria-pressed=true]{background:#163a49;border-color:#61d8f5;color:#b5f7ff}
+.result{background:#08101c;padding:clamp(16px,2.2vw,26px);border-radius:10px;font-variant-numeric:tabular-nums;--signal:#ffac9b}
+.result.pass{--signal:#72efbf}
+.result p{font-size:15px;margin:0}
+.measure{margin:16px 0 7px;color:#d2deed}
+.measure b{font-size:17px;color:#fff}
+.scale{height:13px;background:repeating-linear-gradient(to right,#1a293b 0 calc(16.6667% - 1px),#384862 0 16.6667%);border-radius:3px}
+.scale span{display:block;height:100%;background:#7cc9f8;border-radius:3px}
+#movement{background:var(--signal)}
+#outcome{color:var(--signal);font-size:18px;font-weight:700;border-top:1px solid #293749;padding:13px 0 4px;margin-top:20px}
+@media(prefers-reduced-motion:no-preference){.scale span{transition:width .18s ease-out}}
 ol{padding:0;display:grid;gap:22px;grid-template-columns:repeat(3,1fr);list-style:none;margin:12px 0 26px}
 li{padding:15px 0;border-top:2px solid #33536e;font-size:15px;color:#c0ccda}
 li b{display:block;font-size:18px;margin-bottom:8px;color:#eff5ff}
 li:nth-child(2){border-color:#bd8df8}li:nth-child(3){border-color:#6de5bb}
 h2{font-size:23px;margin-top:18px}
 footer{border-top:1px solid #27364b;padding-top:16px}
-@media(max-width:850px){.hero,ol{grid-template-columns:1fr;gap:16px}.hero{margin:25px 0}main{padding:20px 0}h1 br{display:none}.brand{font-size:16px}nav{gap:10px}}
+@media(max-width:850px){.hero,ol,#showcase{grid-template-columns:1fr;gap:16px}.hero{margin:25px 0}main{padding:20px 0}h1 br{display:none}.brand{font-size:16px}nav{gap:10px}.actions{gap:10px;margin-top:18px}.launch{font-size:15px;padding:11px 12px}}
+@media(max-width:480px){.order button{font-size:13px}.measure,.result p{font-size:14px}.actions{display:grid;grid-template-columns:1fr 1fr;text-align:center}.launch{padding:12px 4px;font-size:14px}#check{grid-column:1/-1;justify-self:start}#status{margin-top:0}nav a{font-size:14px}}
 </style>
 <main>
 <nav><span class="brand"><img src="paradox.svg" width="33" height="33" alt=""> PARADOX</span><a href="https://github.com/Dk2328/PARADOX">GitHub repository ↗</a></nav>
@@ -41,33 +62,83 @@ footer{border-top:1px solid #27364b;padding-top:16px}
 <div>
 <div class="eyebrow">PROGRAM SYNTHESIS &amp; FORMAL VERIFICATION</div>
 <h1>Teach it. Break it.<br> Let intelligence rebuild it.</h1>
-<p>Teach two rules by changing a building. Switch their order and watch one fail. PARADOX finds a counterexample, proposes a repair and checks it with Z3.</p>
-<div class="actions"><a class="launch" href="https://paradox-harbor-demo.onrender.com/" target="_blank" rel="noopener">Open interactive demo ↗</a><button id="check" type="button">Check server</button></div>
-<p id="status" role="status">The free server can take a minute to wake up. If you see a 502, watch the video here and retry. Use desktop Chrome with WebGL&nbsp;2.</p>
+<p>Teach two rules by changing a building. Switch their order and watch the program fail. PARADOX finds a counterexample, proposes a repair and checks it with Z3.</p>
+<div class="actions"><a class="launch" href="#showcase">Try instant preview ↓</a><a class="launch secondary" href="https://paradox-harbor-demo.onrender.com/" target="_blank" rel="noopener">Open 3D demo ↗</a><button id="check" type="button">Check availability</button></div>
+<p id="status" role="status">The preview and film work even when the 3D demo is full or starting up. The 3D demo works best on desktop with WebGL&nbsp;2.</p>
 </div>
-<figure><video controls playsinline preload="none" poster="harbor.png" aria-label="PARADOX flagship walkthrough"><source src="https://raw.githubusercontent.com/Dk2328/PARADOX/v1.0.1/docs/PARADOX-flagship.webm" type="video/webm"></video>
-<figcaption>67-second walkthrough · <a href="https://github.com/Dk2328/PARADOX/releases/tag/v1.0.1">Download from the original release</a></figcaption></figure>
+<figure id="film"><video controls playsinline preload="none" poster="harbor.png" aria-label="PARADOX premium showcase"><source src="https://dk2328.github.io/PARADOX/PARADOX_Premium_Web.mp4" type="video/mp4"></video>
+<figcaption>Premium showcase · 5:22 &nbsp; <a href="https://github.com/Dk2328/PARADOX/releases/download/v1.0.3/PARADOX_Premium_Showcase.mp4">Download Full HD ↗</a></figcaption></figure>
 </section>
-<h2>Try the one-minute experiment</h2>
+<section id="showcase" aria-labelledby="preview-title">
+<div>
+<div class="eyebrow">READ-ONLY PREVIEW · NO SESSION NEEDED</div>
+<h2 id="preview-title">Can you fix the order?</h2>
+<p>Move the building by its current width. Double its width. The distance moved must equal the <strong>final width</strong>. Try a different starting width or swap the steps.</p>
+<label for="width">Starting width <strong id="width-text">20 m</strong></label>
+<input type="range" id="width" min="6" max="30" value="20" aria-valuetext="20 metres">
+<div class="order" role="group" aria-label="Execution order">
+<button type="button" id="original" aria-pressed="true">Move → Double</button>
+<button type="button" id="reverse" aria-pressed="false">Double → Move</button>
+</div>
+</div>
+<div class="result" id="result" role="status" aria-atomic="true">
+<p id="position">X position &nbsp; 10 m → 30 m</p>
+<div class="measure">Distance moved <b id="distance">20 m</b></div>
+<div class="scale" aria-hidden="true"><span id="movement" style="width:33.333%"></span></div>
+<div class="measure">Final width <b id="required">40 m</b></div>
+<div class="scale" aria-hidden="true"><span id="target" style="width:66.667%"></span></div>
+<p id="outcome">20 m short</p>
+<p id="reason">The move uses the starting width. Double the width first to cover the full distance.</p>
+</div>
+</section>
+<h2>Run this experiment in the 3D demo</h2>
+<p>The preview calculates one example in your browser. In the full demo, you can search for repairs and check a program over a bounded domain with Z3.</p>
 <ol>
 <li><b>01 &nbsp; Choose a preset</b>Open <strong>Guided demo</strong> in Harbor District. Pick <strong>05 · Break an execution order</strong>. The example runs separately from the city.</li>
 <li><b>02 &nbsp; Find the failure</b>Click <strong>Run Analysis</strong>. Moving 20 m before doubling the width leaves a 40 m building that moved only half the required distance.</li>
 <li><b>03 &nbsp; Check the fix</b>Select <strong>Generate Repairs → Find repairs</strong>. Compare the two orders. Use <strong>Verify repair</strong> to inspect the bounds before running formal verification.</li>
 </ol>
-<footer><span>S Dhilip Kumar · Temporary sessions expire on inactivity or restart. Use sample data only.</span><a href="https://github.com/Dk2328/PARADOX/blob/main/FINAL_BENCHMARK_REPORT.md">Experimental results ↗</a></footer>
+<footer><span>S Dhilip Kumar · The 3D demo clears sample data after 2 idle minutes (10 after edits) or a server restart.</span><a href="https://github.com/Dk2328/PARADOX/blob/main/FINAL_BENCHMARK_REPORT.md">Experimental results ↗</a></footer>
 </main>
 <script>
-const button=document.getElementById('check'), message=document.getElementById('status')
+const el=id=>document.getElementById(id)
+const slider=el('width'), original=el('original'), reverse=el('reverse')
+function replay(reversed){
+  const width=Number(slider.value), finalWidth=2*width
+  const moved=reversed?finalWidth:width
+  original.setAttribute('aria-pressed',String(!reversed))
+  reverse.setAttribute('aria-pressed',String(reversed))
+  slider.setAttribute('aria-valuetext',width+' metres')
+  el('width-text').textContent=width+' m'
+  el('position').textContent='X position  ·  10 m → '+(10+moved)+' m'
+  el('distance').textContent=moved+' m'
+  el('required').textContent=finalWidth+' m'
+  el('movement').style.width=(100*moved/60)+'%'
+  el('target').style.width=(100*finalWidth/60)+'%'
+  el('result').classList.toggle('pass',moved===finalWidth)
+  el('outcome').textContent=moved===finalWidth?'Match for this input':(finalWidth-moved)+' m short'
+  el('reason').textContent=reversed
+    ?'The move reads the doubled width. The building travels exactly its final width.'
+    :'The move uses the starting width. Double the width first to cover the full distance.'
+}
+slider.oninput=()=>replay(reverse.getAttribute('aria-pressed')==='true')
+original.onclick=()=>replay(false)
+reverse.onclick=()=>replay(true)
+replay(false)
+
+const button=el('check'), message=el('status')
 button.onclick=async()=>{
   button.disabled=true
-  message.textContent='Checking the demo server… You can watch the walkthrough while it starts.'
+  message.textContent='Checking the 3D server… You can use the preview while it starts.'
   try{
-    const response=await fetch('https://paradox-harbor-demo.onrender.com/api/health',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)})
+    const response=await fetch('https://paradox-harbor-demo.onrender.com/api/availability',{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)})
     const data=response.ok?await response.json():null
-    if(data?.status!=='ok'||data.mode!=='temporary-demo')throw Error()
-    message.textContent='Server ready. Open the interactive demo. Two visitor slots are shared, so a slot may still be busy.'
+    if(!Number.isInteger(data?.available)||!Number.isInteger(data.capacity)||data.available<0||data.capacity<1||data.available>data.capacity)throw Error()
+    message.textContent=data.available
+      ?data.available+' of '+data.capacity+' 3D sessions available right now. Open the 3D demo to start or resume.'
+      :'All 3D sessions are busy. Try the instant preview or film, or reopen your existing session in this browser.'
   }catch{
-    message.textContent='Could not confirm readiness. Try again in a minute. The video and source are available independently.'
+    message.textContent='The 3D server may be waking up. Try the instant preview or film here and check again in a minute.'
   }finally{button.disabled=false}
 }
 </script>

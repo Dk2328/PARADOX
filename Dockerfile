@@ -6,7 +6,7 @@ COPY frontend/ ./
 RUN npm run build
 
 FROM python:3.14-slim-bookworm
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PORT=10000 PARADOX_DEMO_SESSIONS=2
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PORT=10000 PARADOX_DEMO_SESSIONS=3
 WORKDIR /srv/paradox/backend
 COPY backend/requirements-production.txt ./
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libstdc++6 \

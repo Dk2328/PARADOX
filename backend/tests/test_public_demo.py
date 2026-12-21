@@ -5,7 +5,7 @@ from time import monotonic, sleep
 from fastapi.testclient import TestClient
 import pytest
 
-from app.public_demo import BODY_LIMIT, COOKIE, IDLE_SECONDS, PublicDemo
+from app.public_demo import BODY_LIMIT, COOKIE, IDLE_SECONDS, VIEW_SECONDS, PublicDemo
 
 
 ORIGIN = "https://demo.example"
@@ -154,3 +154,66 @@ def test_capacity_validation_and_local_headers(demo):
         assert api.post("/api/scene", json={}).status_code == 403
         assert api.post("/api/paradox/analyze", json={"source":{"demo":"movement"}},
                         headers={"origin":"http://127.0.0.1:8020"}).json()["status"] == "confirmed"
+
+
+def test_rejoin_when_full_and_end_only_current_generation(demo):
+    with client(demo) as api:
+        first = api.get("/api/scene")
+        key = api.cookies[COOKIE]
+        db = demo.visitors[key].db
+        headers = {"X-Demo-Generation": first.headers["x-demo-generation"]}
+        api.cookies.clear()
+        second = api.get("/api/scene")
+        other = api.cookies[COOKIE]
+        assert second.headers["x-demo-generation"] != first.headers["x-demo-generation"]
+        status = api.get("/api/availability", headers={"Sec-Fetch-Site": "cross-site"})
+        assert status.json() == {"capacity": 2, "available": 0}
+        assert status.headers["access-control-allow-origin"] == "*"
+        assert "set-cookie" not in status.headers and "no-store" in status.headers["cache-control"]
+        assert api.delete("/api/session", headers=headers).status_code == 401
+        assert api.post("/api/reset", headers=headers, json={"revision": 0}).status_code == 401
+        api.cookies.clear()
+        full = api.get("/api/scene")
+        assert full.status_code == 503 and full.headers["retry-after"] == "30"
+        assert "set-cookie" not in full.headers
+        api.cookies.set(COOKIE, key, domain="demo.example", path="/api")
+        assert api.get("/api/scene").headers["x-demo-generation"] == headers["X-Demo-Generation"]
+        assert api.get("/api/session", headers=headers).status_code == 200
+        assert api.delete("/api/session", headers={**headers, "origin":"https://other.example"}).status_code == 403
+        assert api.delete("/api/session").status_code == 401
+        assert api.delete("/api/session", headers=headers).json() == {"ended": True}
+        assert COOKIE not in api.cookies and not db.exists() and demo.visitors[other].db.exists()
+        assert api.get("/api/availability").json()["available"] == 1
+        assert api.get("/api/scene").status_code == 200 and api.cookies[COOKIE] not in (key, other)
+
+
+def test_sweeper_reclaims_idle_without_traffic_and_spares_work(demo, monkeypatch):
+    monkeypatch.setattr("app.public_demo.SWEEP_SECONDS", .01)
+    with client(demo) as api:
+        original = api.get("/api/scene")
+        first = demo.visitors[api.cookies[COOKIE]]
+        api.cookies.clear()
+        scene = api.get("/api/scene")
+        token = api.cookies[COOKIE]
+        second = demo.visitors[token]
+        assert api.post("/api/intelligence/sessions", json={}).status_code == 201
+        assert second.edited
+        first.touched -= VIEW_SECONDS + 1
+        second.touched -= VIEW_SECONDS + 1
+        deadline = monotonic() + 2
+        while first.db.exists() and monotonic() < deadline:
+            sleep(.02)
+        assert not first.db.exists() and second.db.exists()
+        assert len(second.app.state.worker_pools) == 3
+        pool = second.app.state.worker_pools[-1]
+        monkeypatch.setattr(pool, "running", lambda: True)
+        second.touched -= IDLE_SECONDS
+        headers = {"X-Demo-Generation": scene.headers["x-demo-generation"]}
+        assert api.delete("/api/session", headers=headers).status_code == 409
+        second.active = 1
+        monkeypatch.setattr(pool, "running", lambda: False)
+        assert api.delete("/api/session", headers=headers).status_code == 409
+        second.active = 0
+        assert api.get("/api/session", headers=headers).status_code == 401
+        assert not second.db.exists()
+        assert api.get("/api/scene").json() == original.json() and api.cookies[COOKIE] != token

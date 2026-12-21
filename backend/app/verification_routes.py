@@ -45,9 +45,11 @@ class Certificates(Archive):
         return c
 
 
-def verification_routes(store,library,archive,repairs,certificates):
+def verification_routes(store,library,archive,repairs,certificates, *, pools=None):
     router=APIRouter(prefix="/api/verification",tags=["Verification Laboratory"])
     workers=Workers(certificates)
+    if pools is not None:
+        pools.append(workers)
 
     @router.post("/scope")
     def scope(request:Request):

@@ -23,7 +23,7 @@ Use [the Windows setup](README.md) if dependencies are missing. In a fresh Power
 Set-Location frontend
 npm.cmd run build
 Set-Location ..\backend
-$env:PARADOX_DEMO_SESSIONS = '2'
+$env:PARADOX_DEMO_SESSIONS = '3'
 .\.venv\Scripts\python.exe -m pytest -q tests/test_public_demo.py
 .\.venv\Scripts\python.exe -m uvicorn app.public_demo:app --host 127.0.0.1 --port 8020 --workers 1 --limit-concurrency 24 --timeout-keep-alive 5 --no-proxy-headers --no-access-log
 ```
@@ -60,7 +60,7 @@ Push `git push origin v1.0.0` only when that tag exists and its release is appro
 
 ## 4. Size a small trial
 
-The [Render blueprint](render.yaml) requests one free Docker service and two browser slots. The published free plan lists 0.1 CPU and 512 MB. Free services can spin down after 15 minutes of inactivity and lose local writes on restart or redeploy. Review the current plan, outbound traffic, build quotas and any overage settings before creating a service. Cancel if it requires a charge. [Render plan reference](https://render.com/docs/blueprint-spec) and [free-service limits](https://render.com/docs/free)
+The [Render blueprint](render.yaml) requests one free Docker service and three browser slots. Free services can spin down after 15 minutes of inactivity and lose local writes on restart or redeploy. Review the current plan, outbound traffic, build quotas and any overage settings before creating a service. Cancel if it requires a charge. [Render plan reference](https://render.com/docs/blueprint-spec) and [free-service limits](https://render.com/docs/free)
 
 The following **Windows** measurements came from Uvicorn itself using the release's Python environment. The loopback smoke test opened two cookie jars in succession. Each loaded the model and 76 buildings, ran the Movement violation, evaluated 26 repair candidates, picked the reorder and received an UNSAT certificate. The submitted scenes and a private-file sentinel remained unchanged.
 
@@ -79,7 +79,7 @@ For a new installation, use one method below. For an existing service, see secti
 1. Once website publication is approved, sign into the [Render dashboard](https://dashboard.render.com/) and choose **New → Blueprint**. Grant GitHub access to the selected repository only. Click **Connect**, name the Blueprint, choose branch `main` and use the repository-root `render.yaml`. [Render Blueprint setup](https://render.com/docs/infrastructure-as-code)
 2. Verify that the proposed change creates one **Free** web service. No databases, paid disks or extra services are required. If the name is unavailable, choose a unique service name in the YAML, commit and push the revision before retrying. Check the changes for accidental updates to existing resources. Select **Deploy Blueprint** only when the scope and costs are acceptable.
 3. For manual configuration choose a Docker web service, root directory **blank**, build context `.`, Dockerfile path `./Dockerfile`, health path `/api/health`, one instance and automatic service deploys off. Leave build and startup overrides blank. Docker uses the image's command. It runs `python -m uvicorn app.public_demo:app --host 0.0.0.0 --port "$PORT" --workers 1 --limit-concurrency 24 --timeout-keep-alive 5 --no-proxy-headers --no-access-log`. Render supplies `PORT`. [Network binding](https://render.com/docs/web-services#port-binding)
-4. Set `PARADOX_DEMO_SESSIONS=2`. The allowed range is 1–8. [Example settings](.env.example) show local container defaults. Leave `PARADOX_DB` unset. Never share a host or private volume with the desktop project.
+4. Set `PARADOX_DEMO_SESSIONS=3`. The allowed range is 1–8. [Example settings](.env.example) show local container defaults. Leave `PARADOX_DB` unset. Never share a host or private volume with the desktop project.
 5. Wait for the build and health check. Use the address assigned by Render. Complete section 6 before publishing any link.
 
 ## 6. Verify the deployed URL
@@ -92,7 +92,7 @@ For a new installation, use one method below. For an existing service, see secti
 
 ## 7. Request controls and troubleshooting
 
-The service assigns an opaque, HTTP-only, SameSite Strict session cookie, marked Secure on the public HTTPS host. Visitors without a valid cookie must load the scene first. Inactive entries expire after 30 minutes on the next registry lookup. The browser session may end sooner. Each visitor uses a temporary SQLite directory. Graceful shutdown removes it. Server restart or replacement invalidates all sessions. There are no durable accounts or cross-device saves. Use synthetic data only. Export copies before leaving the session.
+The service assigns an opaque, HTTP-only, SameSite Strict session cookie, marked Secure on the public HTTPS host. Tabs share a temporary SQLite directory within one browser session. Idle sessions expire after two minutes of viewing or ten minutes after a successful write. Cleanup runs every 15 seconds and on admission, protecting active requests and running jobs. **End session** releases the editor across tabs. A restart invalidates all sessions. Use synthetic data only and export copies before leaving. The [interactive preview and film](https://dk2328.github.io/PARADOX/) require no server session.
 
 Each minute the demo allows up to 300 API requests, 60 writes, 18 intelligence writes and six analysis, repair or verification job submissions per session. The process-wide limits are three times these values. Health checks and static resources are separate. Submitted JSON is capped at 1 MiB, with an eight-second body timeout and at most 100 buildings and 400 actions per submitted snapshot. Most writes stop once a visitor database reaches 32 MiB. This is a pre-write check, so a transaction may exceed the threshold. Search caps include 128 failure probes, 1,000 ms for the failure solver, 48 repair candidates with eight probes and a 700 ms optimizer, and 64 numerical verification samples with a 3,000 ms method budget. Execution budgets are cooperative. For wider exposure use edge traffic controls, monitoring and admission limits. A small anonymous process cannot guarantee capacity under abuse.
 

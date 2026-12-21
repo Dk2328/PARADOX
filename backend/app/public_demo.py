@@ -1,14 +1,15 @@
 """Optional single-process, browser-isolated demo. Never opens the local project."""
 from collections import deque
-from contextlib import AsyncExitStack, asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager, suppress
 from dataclasses import dataclass, field
 import asyncio
 import json
+import logging
 import os
 from pathlib import Path
 import secrets
 from tempfile import TemporaryDirectory
-from time import monotonic
+from time import monotonic, process_time
 
 from starlette.applications import Starlette
 from starlette.datastructures import MutableHeaders
@@ -20,10 +21,15 @@ from .main import create_app
 
 DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 COOKIE = "paradox_demo"
-IDLE_SECONDS = 1800
+VIEW_SECONDS = 120
+IDLE_SECONDS = 600
+SWEEP_SECONDS = 15
+LOG = logging.getLogger("uvicorn.error")
 NOTICE = """<style>#root>.studio,#root>.fatal{height:calc(100dvh - 26px)}</style>
-<div role="note" data-temporary-demo style="height:26px;text-align:center;font:12px/26px system-ui;background:#212a3c;color:#cde7ff">
-Temporary demo · Sample data only · Saves expire on idle or restart</div>"""
+<div role="note" data-temporary-demo style="height:26px;text-align:center;font:12px/26px system-ui;background:#212a3c;color:#cde7ff;white-space:nowrap">
+Temporary demo · <span id="demo-status">Sample data only</span>
+<a id="new-demo" hidden href="/" style="color:#8be8f8">Reload</a>
+<button id="end-demo" hidden style="padding:0 4px;color:#8be8f8;font:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">End session</button></div>"""
 BODY_LIMIT = 1024 * 1024
 JOBS = {
     "/api/paradox/search": ("budget", dict(candidates=128, timeoutMs=3000, solverMs=1000, maxPairs=12000)),
@@ -73,6 +79,25 @@ class Visitor:
     touched: float
     limits: Limits = field(default_factory=Limits)
     active: int = 0
+    edited: bool = False
+    generation: str = field(default_factory=lambda: secrets.token_urlsafe(12))
+
+    def busy(self):
+        return self.active or any(pool.running() for pool in self.app.state.worker_pools)
+
+    def expired(self, now):
+        return now - self.touched >= (IDLE_SECONDS if self.edited else VIEW_SECONDS) and not self.busy()
+
+
+def usage(event, count):
+    # Linux process totals only. No visitor identifiers, data or network addresses.
+    try:
+        stats = dict(line.split(":", 1) for line in Path("/proc/self/status").read_text().splitlines()
+                     if line.startswith(("VmRSS:", "VmHWM:")))
+        LOG.info("demo %s slots=%d rss=%s peak=%s cpu=%.3fs", event, count,
+                 stats["VmRSS"].strip(), stats["VmHWM"].strip(), process_time())
+    except (OSError, KeyError):
+        pass
 
 
 async def read_body(request):
@@ -104,7 +129,7 @@ async def read_body(request):
 
 class PublicDemo:
     """A bounded registry, private temporary directories and same-origin JSON routes."""
-    def __init__(self, dist=DIST, capacity=4):
+    def __init__(self, dist=DIST, capacity=3):
         if not 1 <= capacity <= 8:
             raise ValueError("Set PARADOX_DEMO_SESSIONS between 1 and 8.")
         self.capacity = capacity
@@ -122,24 +147,46 @@ class PublicDemo:
             raise RuntimeError("Build the frontend before starting the public demo.")
         page = (self.dist / "index.html").read_text(encoding="utf-8")
         self.index = page.replace('<div id="root">', NOTICE + '<div id="root">', 1)
+        sweeper = asyncio.create_task(self.sweep())
+        usage("ready", 0)
         try:
             yield
         finally:
+            sweeper.cancel()
+            with suppress(asyncio.CancelledError):
+                await sweeper
             for visitor in self.visitors.values():
                 await visitor.stack.aclose()
             self.visitors.clear()
 
+    async def close_locked(self, key, reason):
+        visitor = self.visitors.pop(key)
+        try:
+            await visitor.stack.aclose()
+        except OSError:
+            LOG.warning("Temporary directory cleanup failed")
+        usage(reason, len(self.visitors))
+
+    async def expire_locked(self, now):
+        for key, user in list(self.visitors.items()):
+            if user.expired(now):
+                await self.close_locked(key, "expired")
+
+    async def sweep(self):
+        while True:
+            await asyncio.sleep(SWEEP_SECONDS)
+            async with self.lock:
+                await self.expire_locked(monotonic())
+
     async def lookup(self, token, create):
         async with self.lock:
             now = monotonic()
-            for key, user in list(self.visitors.items()):
-                if not user.active and now - user.touched >= IDLE_SECONDS:
-                    del self.visitors[key]
-                    await user.stack.aclose()
+            await self.expire_locked(now)
             if token in self.visitors:
                 return self.visitors[token], None
             if not create or len(self.visitors) >= self.capacity:
                 return None, None
+            usage("opening", len(self.visitors))
             async with AsyncExitStack() as stack:
                 directory = stack.enter_context(TemporaryDirectory(prefix="paradox-demo-"))
                 db = Path(directory) / "visitor.sqlite3"
@@ -148,6 +195,7 @@ class PublicDemo:
                 key = secrets.token_urlsafe(32)
                 user = Visitor(application, db, stack.pop_all(), now)
                 self.visitors[key] = user
+                usage("opened", len(self.visitors))
                 return user, key
 
     async def __call__(self, scope, receive, send):
@@ -175,7 +223,7 @@ class PublicDemo:
             await send(message)
 
         async def deny(code, reason):
-            headers = {"Retry-After": "60"} if code == 429 else {}
+            headers = {"Retry-After": "60"} if code == 429 else {"Retry-After": "30"} if code == 503 else {}
             await JSONResponse({"detail": reason}, status_code=code, headers=headers)(scope, receive, deliver)
 
         if path in ("/", "/index.html") and method in ("GET","HEAD") and self.index:
@@ -185,6 +233,11 @@ class PublicDemo:
         if path == "/api/health" and method == "GET":
             # A separate static page can test readiness without cookies or visitor allocation.
             return await JSONResponse({"status": "ok", "mode": "temporary-demo"},
+                                      headers={"Access-Control-Allow-Origin": "*"})(scope, receive, deliver)
+        if path == "/api/availability" and method == "GET":
+            now = monotonic()
+            used = sum(not u.expired(now) for u in self.visitors.values())
+            return await JSONResponse({"available": self.capacity - used, "capacity": self.capacity},
                                       headers={"Access-Control-Allow-Origin": "*"})(scope, receive, deliver)
         write = method not in ("GET", "HEAD")
         job = path.rstrip("/") in JOBS and method == "POST"
@@ -199,10 +252,11 @@ class PublicDemo:
         if not self.limits.allow(monotonic(), write, job, 3, synthesis):
             return await deny(429, "Demo busy. Retry in one minute.")
         create = method == "GET" and path == "/api/scene"
-        visitor, key = await self.lookup(req.cookies.get(COOKIE), create)
+        token = req.cookies.get(COOKIE)
+        visitor, key = await self.lookup(token, create)
         if not visitor:
             if create:
-                return await deny(503, "Temporary visitor slots are full. Try again later.")
+                return await deny(503, "All live editors are in use. Try the interactive showcase now or retry in 30 seconds.")
             return await deny(401, "Demo expired. Reload the page for a new temporary city.")
         if key:
             response = Response()
@@ -212,8 +266,34 @@ class PublicDemo:
         now = monotonic()
         if not visitor.limits.allow(now, write, job, 1, synthesis):
             return await deny(429, "Demo request limit reached. Retry in one minute.")
+        # An older tab must never renew, edit or release a replacement session.
+        generation = req.headers.get("x-demo-generation")
+        if not create and (generation or path == "/api/session") and generation != visitor.generation:
+            return await deny(401, "Session changed. Reload to rejoin this browser’s current demo.")
+        if path == "/api/session" and method == "DELETE":
+            async with self.lock:
+                if self.visitors.get(token) is not visitor:
+                    return await deny(401, "Session expired.")
+                if visitor.busy():
+                    return await deny(409, "A task is still running. Try ending the session again shortly.")
+                await self.close_locked(token, "released")
+            response = JSONResponse({"ended": True})
+            response.delete_cookie(COOKIE, path="/api", secure=expected.startswith("https:"),
+                                   httponly=True, samesite="strict")
+            return await response(scope, receive, deliver)
+        if path == "/api/session" and method == "GET":
+            visitor.touched = now
+            return await JSONResponse({"active": True})(scope, receive, deliver)
         visitor.touched = now
         visitor.active += 1
+        async def reply(message):
+            if message["type"] == "http.response.start" and 200 <= message["status"] < 300:
+                if create:
+                    MutableHeaders(scope=message)["X-Demo-Generation"] = visitor.generation
+                if write:
+                    visitor.edited = True
+            await deliver(message)
+
         try:
             inbound = receive
             if write:
@@ -240,7 +320,7 @@ class PublicDemo:
                     return {"type": "http.request", "body": body, "more_body": False}
 
                 inbound = replay
-            await visitor.app(scope, inbound, deliver)
+            await visitor.app(scope, inbound, reply)
         except Exception:
             if started:
                 raise
@@ -250,4 +330,4 @@ class PublicDemo:
             visitor.touched = monotonic()
 
 
-app = PublicDemo(capacity=int(os.getenv("PARADOX_DEMO_SESSIONS", "4")))
+app = PublicDemo(capacity=int(os.getenv("PARADOX_DEMO_SESSIONS", "3")))

@@ -9,4 +9,4 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: PARADOX_DEMO_SESSIONS
-        value: "2"
+        value: "3"
