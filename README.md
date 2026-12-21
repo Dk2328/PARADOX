@@ -206,8 +206,12 @@ The [benchmark protocol](FINAL_BENCHMARK_REPORT.md) describes the seven experime
 
 Investigate rankers that generalize to unfamiliar expression families, benchmark clarification with human participants, extend exact spatial reasoning to rotated footprints and profile the comparison renderer under larger workloads.
 
-## License and attribution
+## License and Attribution
 
-Copyright © 2026 S Dhilip Kumar. Original PARADOX work is available under the [MIT License](LICENSE). Third-party software and assets retain their own terms. See the [dependency review](THIRD_PARTY_NOTICES.md) and [browser notices](frontend/public/third-party-notices.txt).
+Copyright © 2026 S Dhilip Kumar.
 
-OpenAI Codex assisted with implementation, testing, documentation and release preparation. The running application performs synthesis, ranking, execution and verification locally within the application stack. It requires no external language model API.
+PARADOX is released under the [MIT License](LICENSE). Third-party software, libraries and assets retain their respective licenses and attribution requirements. See [Third-Party Notices](THIRD_PARTY_NOTICES.md) for details.
+
+The application integrates symbolic artificial intelligence, machine learning, automated reasoning and mathematical verification within a self-contained computational architecture.
+
+All core intelligence operations execute independently without relying on external language model APIs. AI-assisted development tools were utilized during the engineering process.
