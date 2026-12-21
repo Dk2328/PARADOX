@@ -22,8 +22,8 @@ DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 COOKIE = "paradox_demo"
 IDLE_SECONDS = 1800
 NOTICE = """<style>#root>.studio,#root>.fatal{height:calc(100dvh - 26px)}</style>
-<div role="note" style="height:26px;text-align:center;font:12px/26px system-ui;background:#212a3c;color:#cde7ff">
-Temporary demo. Saves expire after inactivity or restart. Use sample data only.</div>"""
+<div role="note" data-temporary-demo style="height:26px;text-align:center;font:12px/26px system-ui;background:#212a3c;color:#cde7ff">
+Temporary demo · Sample data only · Saves expire on idle or restart</div>"""
 BODY_LIMIT = 1024 * 1024
 JOBS = {
     "/api/paradox/search": ("budget", dict(candidates=128, timeoutMs=3000, solverMs=1000, maxPairs=12000)),
@@ -167,6 +167,9 @@ class PublicDemo:
                 headers.update(SECURITY_HEADERS)
                 if api:
                     headers["Cache-Control"] = "private, no-store"
+                elif path.startswith("/assets/") and message["status"] == 200:
+                    # Vite fingerprints these filenames. Never cache the entry document this way.
+                    headers["Cache-Control"] = "public, max-age=31536000, immutable"
                 if cookie:
                     headers.append("set-cookie", cookie)
             await send(message)
@@ -180,7 +183,9 @@ class PublicDemo:
         if not api:
             return await self.site(scope, receive, deliver)
         if path == "/api/health" and method == "GET":
-            return await JSONResponse({"status": "ok", "mode": "temporary-demo"})(scope, receive, deliver)
+            # A separate static page can test readiness without cookies or visitor allocation.
+            return await JSONResponse({"status": "ok", "mode": "temporary-demo"},
+                                      headers={"Access-Control-Allow-Origin": "*"})(scope, receive, deliver)
         write = method not in ("GET", "HEAD")
         job = path.rstrip("/") in JOBS and method == "POST"
         synthesis = write and path.startswith("/api/intelligence/")

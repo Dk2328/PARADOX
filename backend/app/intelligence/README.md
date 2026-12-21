@@ -22,7 +22,7 @@ Order by more matches, more examples preserving every unrelated property, fewer 
 
 `routes.py` separates saved discoveries from hand-authored definitions. Saving re-enumerates the selected evidence and verifies exact AST membership among survivors. SQLite stores program data, pseudocode, the name, a session identifier and evidence IDs. A rule executes without consulting its examples. IDs may outlive the original actions if a scene is reset or pending edits are discarded. Preview and Apply use the standard program routes and building bounds.
 
-There is no exhaustive search over arbitrary sequences or branches. Any failure on a new city target blocks the batch. Automatic conflict detection and repair remain outside the implemented scope.
+There is no exhaustive search over arbitrary sequences or branches. Any failure on a new city target blocks the batch. To check a saved function for conflicts or search for repairs, use Paradox Chamber and Repair Multiverse separately.
 
 ## Search prioritization
 

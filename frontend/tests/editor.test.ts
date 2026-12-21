@@ -192,3 +192,21 @@ test('connection errors, conflicts and malformed replies leave local work intact
   assert.equal(state().demonstrations.length, 1)
   assert.equal(dirty(state()), true)
 })
+
+test('gateway errors and startup HTML leave the current city available for retry', async () => {
+  for (const status of [502, 200]) {
+    globalThis.fetch = async () => new Response('<html>Starting</html>', {status})
+    await state().init()
+    assert.match(state().error, status === 502 ? /temporarily unavailable.*502/ : /web page instead/)
+    assert.equal(state().busy, null)
+    assert.equal(state().revision, 3)
+    assert.equal(selected()?.height, 80)
+  }
+  globalThis.fetch = async () => Response.json({detail:'Temporary visitor slots are full.'}, {status:503})
+  await state().init()
+  assert.match(state().error,/visitor slots are full/)
+  globalThis.fetch = async () => Response.json(initial)
+  await state().init()
+  assert.equal(state().error, '')
+  assert.equal(state().loaded, true)
+})

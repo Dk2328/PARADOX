@@ -1,4 +1,10 @@
-# PARADOX v1.0.1 · Licensed source release
+# PARADOX v1.0.2 · Guided demonstration and startup recovery
+
+The [launch page](https://dk2328.github.io/PARADOX/) offers the existing walkthrough and an optional server check independent of opening a city. Guided demo now highlights the editable movement example. The editor explains startup failures and offers a video fallback. The demo caches fingerprinted assets and permits credential-free cross-origin reads of the existing health status only. The model, search rules, verification semantics and stored scenes are unchanged.
+
+See [targeted tests and limits](PATCH_TESTS.md). A gateway failure before the editor loads can still affect direct visits to Render. The separate launch page does not keep a service awake.
+
+## v1.0.1 · Licensed source release
 
 This patch packages the approved [MIT license](LICENSE) with the source. It retains the [third-party notices](THIRD_PARTY_NOTICES.md), adds a system diagram and the recorded demonstration, and reorganises the README around the reasoning workflow. Application code, model parameters and benchmark measurements are unchanged. The [acceptance record](FINAL_TEST_REPORT.md) describes the tested application in v1.0.0.
 

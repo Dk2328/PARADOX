@@ -90,8 +90,9 @@ export function App() {
 
   if (!loaded) return <main className="fatal">
     <img src="/paradox.svg" alt="" width="44"/><h1>PARADOX</h1>
-    <p>{error || 'Opening Harbor District…'}</p>
+    <p role={error?'alert':'status'}>{error || 'Opening Harbor District…'}</p>
     {error && <button className="primary" onClick={()=>void useEditor.getState().init()}>Retry connection</button>}
+    <a style={{color:'#80deed'}} href="https://github.com/Dk2328/PARADOX/releases/tag/v1.0.1" target="_blank" rel="noreferrer">Watch the 67-second walkthrough</a>
   </main>
   return <main className="studio flex flex-col" inert={busy==='Applying' || busy==='Resetting'}>
     <Header reset={()=>setDialog('reset')} help={help}/>

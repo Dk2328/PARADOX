@@ -29,6 +29,26 @@ def client(app):
     return TestClient(app, base_url=ORIGIN, headers=HEADERS)
 
 
+def test_launch_check_is_stateless_and_only_assets_are_immutable(demo):
+    assets = demo.dist / "assets"
+    assets.mkdir()
+    (assets / "index-12345678.js").write_text("export {}")
+    with client(demo) as api:
+        remote = {"Origin": "https://dk2328.github.io", "Sec-Fetch-Site": "cross-site"}
+        health = api.get("/api/health", headers=remote)
+        assert health.headers["access-control-allow-origin"] == "*"
+        assert "access-control-allow-credentials" not in health.headers
+        assert "set-cookie" not in health.headers
+        assert api.get("/").headers["cache-control"] == "no-cache"
+        assert "immutable" in api.get("/assets/index-12345678.js").headers["cache-control"]
+        assert "immutable" not in api.get("/assets/missing.js").headers.get("cache-control", "")
+        blocked = api.get("/api/scene", headers=remote)
+        assert blocked.status_code == 403 and "access-control-allow-origin" not in blocked.headers
+        assert not demo.visitors
+        scene = api.get("/api/scene")
+        assert scene.status_code == 200 and "access-control-allow-origin" not in scene.headers
+
+
 def test_isolated_visitor_sessions_and_storage_cleanup(demo):
     with client(demo) as api:
         assert api.get("/").text == "<html>Demo</html>"

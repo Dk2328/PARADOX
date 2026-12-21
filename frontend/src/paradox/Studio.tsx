@@ -192,7 +192,7 @@ export function ParadoxStudio({preset}:{preset?:string}) {
             <ListChecks size={15}/>Verification Laboratory<ArrowRight size={14}/></button>
           <div className="pc-mode">
             <div className="lab-tabs">{modes.map(m=><button key={m} aria-pressed={mode===m} onClick={()=>switchMode(m)}>{m}</button>)}</div>
-            <p>{demo?'Run an editable example in isolation.':searching?'Generate hypothetical buildings and test for violations.':
+            <p>{demo&&source.demo==='movement'?'Move, then expand. The distance should equal the final width. Run Analysis to compare them, then choose Generate Repairs. This example leaves your city unchanged.':demo?'Run an editable example in isolation.':searching?'Generate hypothetical buildings and test for violations.':
               'Check all '+buildings.length+' buildings against the selected requirements. Changes stay in the report.'}</p>
           </div>
           {demo?<div className="lab-tabs">{Object.entries(builtins).map(([k,v])=><button key={k}

@@ -1,8 +1,12 @@
 # PARADOX deployment guide
 
-**Release state.** The public entry point passed a local startup check. No public URL has been tested. This guide assumes the project owner approves the remote destination, repository visibility, licensing terms and public demonstration before publishing. Leave paid options disabled.
+**Release state.** The hosted Docker service passed a temporary-session test on Render Free in Singapore. This guide also explains how to reproduce the deployment. The existing service uses a direct connection to the public GitHub repository, the same settings as the Blueprint and manual deployments. Do not create a second service when updating the existing one. Leave paid options disabled.
 
 ## 1. Choose the right application
+
+Share the [independent start page](https://dk2328.github.io/PARADOX/) with visitors. Its four files live in `launch/` and are served from the root of the separate `gh-pages` branch. The video is hosted on GitHub. **Check server** makes one anonymous GET to [health](https://paradox-harbor-demo.onrender.com/api/health) per click. No timer polls the service. The health check describes readiness only. It cannot reserve a slot or check the visitor’s GPU.
+
+For future site updates, preview the folder locally and fast-forward the publishing branch with only the contents of `launch/`. Keep the Docker service on `main`. Updating one does not deploy the other.
 
 | Purpose | Entry point | Data |
 |---|---|---|
@@ -39,6 +43,8 @@ The [Dockerfile](Dockerfile) runs `npm ci` and `npm run build` in a Node 22 buil
 
 ## 3. Publish a reviewed Git snapshot
 
+For PARADOX itself, the [public repository](https://github.com/Dk2328/PARADOX) and [v1.0.1 release](https://github.com/Dk2328/PARADOX/releases/tag/v1.0.1) already exist. The following steps apply only to a new owner-approved remote.
+
 1. From the repository root run `git status --short --branch`, `git log -1 --stat`, `git remote -v` and `git tag --list`. Review the author identity and tracked files. Confirm that `git ls-files backend/data frontend/node_modules backend/.venv` prints nothing. Confirm that `git ls-files backend/app/intelligence/ml/ranker.json frontend/package-lock.json` lists both files.
 2. After approval, create an empty repository named **PARADOX** at [GitHub](https://github.com/new). Select the agreed visibility. Leave initialization, README, ignore file and license generation unchecked. A private source repository can still power a publicly accessible demo. [GitHub repository creation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
 3. Use the command block below from the existing local Git project. Replace OWNER with the approved account. When an origin already exists, inspect its URL and omit `git remote add` if it points to the expected repository. Stop on any mismatch. Authenticate using the Git credential prompt. Never paste credentials in a URL or commit an environment file. [GitHub remote management](https://docs.github.com/en/get-started/git-basics/managing-remote-repositories)
@@ -68,6 +74,8 @@ These measurements support a small trial. Simultaneous searches, large traces, c
 
 ## 5. Connect Render
 
+For a new installation, use one method below. For an existing service, see sections 6–8. Keep the workspace free of payment methods to prevent excess usage charges. The live deployment used the manual Docker settings in step 3 and region Singapore.
+
 1. Once website publication is approved, sign into the [Render dashboard](https://dashboard.render.com/) and choose **New → Blueprint**. Grant GitHub access to the selected repository only. Click **Connect**, name the Blueprint, choose branch `main` and use the repository-root `render.yaml`. [Render Blueprint setup](https://render.com/docs/infrastructure-as-code)
 2. Verify that the proposed change creates one **Free** web service. No databases, paid disks or extra services are required. If the name is unavailable, choose a unique service name in the YAML, commit and push the revision before retrying. Check the changes for accidental updates to existing resources. Select **Deploy Blueprint** only when the scope and costs are acceptable.
 3. For manual configuration choose a Docker web service, root directory **blank**, build context `.`, Dockerfile path `./Dockerfile`, health path `/api/health`, one instance and automatic service deploys off. Leave build and startup overrides blank. Docker uses the image's command. It runs `python -m uvicorn app.public_demo:app --host 0.0.0.0 --port "$PORT" --workers 1 --limit-concurrency 24 --timeout-keep-alive 5 --no-proxy-headers --no-access-log`. Render supplies `PORT`. [Network binding](https://render.com/docs/web-services#port-binding)
@@ -94,7 +102,8 @@ Each minute the demo allows up to 300 API requests, 60 writes, 18 intelligence w
 | 403 | Use one HTTPS host for UI and API. Preserve the original Host header through the proxy. |
 | 408, 413, 415 or 422 | Check the request size, upload duration, JSON content type, input validity and declared limits. |
 | 429 | Wait one minute and reduce concurrent work. |
-| 503 | Wait for idle visitor slots, inspect startup and memory logs or check for a cold start. |
+| 502 | If Render supplies the page before the editor opens, use the independent video and retry later. Save the request ID and UTC time. Check Render events, active instance logs, the routing header and health. Escalate persistent no-deploy responses to Render with that evidence. |
+| 503 | Full visitor slots or an unavailable service. Offer the walkthrough or local install. A successful health response does not guarantee capacity. |
 | Missing UI | Confirm the image includes the Vite production bundle and routes the root to FastAPI. |
 | Missing ranker or Z3 | Verify the JSON artifact and runtime dependency pins made it into the image. |
 

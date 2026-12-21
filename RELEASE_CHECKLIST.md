@@ -1,5 +1,13 @@
 # Local release review
 
+## v1.0.2 patch
+
+- [x] Fast-forwarded through the two owner attribution changes. Kept the local deployment and checklist notes.
+- [x] Reviewed the Render gateway incident and added an independent start page with a manual server check.
+- [x] Ran the [targeted checks](PATCH_TESTS.md) on the production frontend and isolated backends. No original project data or benchmark artefacts changed.
+
+## Historical release work
+
 - [x] Locate release root, check Phase 12 baseline, record original SQLite digest privately. No existing Git repository.
 - [x] Launch a separate walkthrough on loopback port 8010 at revision zero with 76 seeded buildings.
 - [x] Recovered the saved movement rule, three edits, one clarification, the user manual and public mode source and tests. No academic report or technical guide was present. Resumed the remaining question from stored state.
@@ -22,14 +30,14 @@
 - [x] Owner approved public publication under their personal GitHub account. Added the MIT license with the requested copyright credit in a separate publication commit. Preserve the original tag and archive.
 - [x] Confirmed the Render Blueprint requests one free Docker service and two visitor slots. The 512 MB, 0.1 CPU plan is a trial target. Local Docker is unavailable. Require zero paid overages and check provider quotas before deployment.
 - [x] Verify GitHub repository, licensed tag and downloadable source.
-- [ ] Publish the GitHub Release entry with the matching ZIP and add repository topics.
+- [x] Publish the GitHub Release entry with the matching ZIP and add repository topics.
 - [ ] Verify the live site, 76 buildings, discovery, failure detection, repair, formal verification and separate visitor sessions.
 - [x] Insert verified GitHub and walkthrough links in the portfolio drafts. Leave LinkedIn unpublished. Add a live link only after the hosted workflow passes.
 
 ## Owner actions remaining
 
 - [x] Review licensing, authorship, visibility and repository destination. Approve publication before pushing.
-- [ ] Test the Linux image and provider limits. Verify the deployed URL and session separation before posting any links.
+- [x] Build the Linux image on the free provider and check session separation. Sustained load remains untested.
 - [ ] If target hardware or a clean computer becomes available, document those results separately.
 
 ## Publication and academic review record
@@ -44,3 +52,6 @@
 - [x] Reviewed every page thumbnail and the cover, architecture, charts, code and tables. Final report has 80 A4 pages with 12 preliminary pages, 68 numbered body pages, 33 figures, 23 numbered tables and 14 cited references. All 215 page links resolved.
 - [x] Packaged the academic editions, diagrams, application captures, original video, technical guides, source archive, evidence and updated career materials separately. Verified the portfolio manifest. No academic identity documents or private project databases were added to Git.
 - [x] Public GitHub HTML contains all seven README images and the video link. GitHub reports the MIT license. The downloadable tag was independently verified. The separate release entry, repository topics and hosted URL are tracked separately.
+- [x] Render accepted one free Singapore service with two temporary visitor slots, manual deployment, Docker build and /api/health monitoring. Source main was d0f045b at submission. The owner confirmed no payment method.
+- [x] Published https://github.com/Dk2328/PARADOX/releases/tag/v1.0.1 with the licensed ZIP and walkthrough. GitHub reported the matching asset digest, two uploads, MIT license and ten engineering topics.
+- [x] The hosted service passed the API workflow. Two lessons yielded 11 and 16 hypotheses. Four protected observations passed verification after the reorder, with UNSAT in scope. The second visitor began with zero edits and could not read the first certificate. The in-app browser lacks WebGL 2.

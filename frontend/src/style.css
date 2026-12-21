@@ -77,6 +77,10 @@ header .primary {margin-left:9px}
 .scene-stat:hover {background:#171c25}
 .tour-entry{position:absolute;top:18px;left:175px;display:flex;align-items:center;gap:7px;border-radius:8px;font-size:12px;padding:8px 12px;color:#d6c6ff;z-index:6}
 .tour-entry:hover{background:#28213d}
+.tour .quick-example{display:grid;gap:6px;text-align:left;width:100%;margin:0 0 14px;padding:15px 17px;border-radius:10px;border:1px solid #3c838e;background:linear-gradient(114deg,#103037,#1b2136);color:#f3f9ff;font-size:14px}
+.tour .quick-example strong{font-size:13px;color:#71e7f2}
+.tour .quick-example small{color:#bcd2df;font-size:12px;line-height:1.45}
+.tour .quick-example:hover,.tour .quick-example:focus-visible{border-color:#71e7f2}
 .tour{margin:auto;width:min(780px,95vw);max-height:92dvh;border:1px solid #3b4457;border-radius:16px;background:#111620;color:#ecf0f8;overflow:auto;padding:24px;box-shadow:0 24px 70px #05071399}
 .tour::backdrop{background:#060912a8;backdrop-filter:blur(5px)}
 .tour h2{font-size:21px;font-weight:620;letter-spacing:-.4px}

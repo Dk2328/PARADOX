@@ -6,7 +6,9 @@ PARADOX is an AI reasoning platform that learns executable programs from example
 
 ![Harbor District, the interactive 3D environment for teaching and testing programs](docs/release-harbor.png)
 
-**[Watch the 67-second walkthrough](https://raw.githubusercontent.com/Dk2328/PARADOX/v1.0.1/docs/PARADOX-flagship.webm)** · [Licensed v1.0.1 source](https://github.com/Dk2328/PARADOX/archive/refs/tags/v1.0.1.zip) · [Run locally](#installation-and-startup) · [Read the experiments](FINAL_BENCHMARK_REPORT.md)
+**[Start the demo](https://dk2328.github.io/PARADOX/)** · [Open Harbor District](https://paradox-harbor-demo.onrender.com/) · [Watch the 67-second walkthrough](https://raw.githubusercontent.com/Dk2328/PARADOX/v1.0.1/docs/PARADOX-flagship.webm) · [Release v1.0.2](https://github.com/Dk2328/PARADOX/releases/tag/v1.0.2) · [Run locally](#installation-and-startup)
+
+**First visit** · Choose **Guided demo → Quick experience**. Compare how far the building moves with its final width, then try reversing the two instructions. The free server can sleep and occasionally return a 502. The start page and video work independently of the server. Use a desktop browser with WebGL 2. Both demo slots are temporary, so use sample data only.
 
 ## When two correct rules fail together
 
@@ -38,7 +40,7 @@ A bounded search generates programs in a typed domain-specific language (DSL). A
 | **07 · Verify** | Check the selected order in Verification Laboratory. | No violation or execution error exists in the declared integer domain. Three edits and two answers replay successfully. |
 | **08 · Preview** | Try the repair on a different building. | Width 25 → 50 m, X 16 → 66 m. Cancel leaves the original city intact. |
 
-**Try just the failure and repair** · Open **Guided demo → Break an execution order → Run Analysis**. Select **Generate Repairs → Find repairs**, choose the reorder and run **Verify repair → Run formal verification**. To teach both functions yourself, follow the [illustrated walkthrough](PARADOX_USER_MANUAL.md#the-flagship-demonstration).
+**Try the built-in example** · Choose **Guided demo → 05 · Break an execution order → Run Analysis**. The preset uses a 20 m input, so the expected movement is 40 m. Select **Generate Repairs → Find repairs**, choose the reorder and run **Verify repair → Run formal verification**. To teach both functions yourself, follow the [illustrated walkthrough](PARADOX_USER_MANUAL.md#the-flagship-demonstration).
 
 ## Technical capabilities
 

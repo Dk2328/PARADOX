@@ -33,7 +33,12 @@ export function Tour({go}:{go:(key:string)=>void}) {
       {visible&&<>
       <div className="flex items-center justify-between"><h2>Teach it. Break it. Let intelligence rebuild it.</h2>
       <button aria-label="Close guide" className="icon" onClick={()=>ref.current.close()}><X/></button></div>
-      <p>Choose any stage. For a quick tour, start at 05 or 06. Both presets run away from the live city.</p>
+      <p>Teach rules with your own edits or try a built-in example without changing the city.</p>
+      <button className="quick-example" onClick={()=>open('movement')}>
+        <strong>Quick experience · About 1 minute</strong>
+        <span>What happens if a building moves before it doubles in width?</span>
+        <small>Open preset 05 · Run Analysis → Generate Repairs → Find repairs → Verify repair</small>
+      </button>
       <div className="tour-grid">{stops.map(([id,title,body],i)=>
         <button key={id} onClick={()=>open(id)}><b>0{i+1}</b><span>{title}<small>{body}</small></span></button>)}</div>
       </>}

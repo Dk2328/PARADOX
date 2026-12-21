@@ -1,5 +1,7 @@
 # PARADOX release checkpoint
 
+**v1.0.2** · The [patch checks](PATCH_TESTS.md) cover the guided preset, temporary sessions, browser recovery and a full example on an isolated local database. The original 278 automated passes and 37 browser checkpoints remain historical evidence. See [release notes](RELEASE_NOTES.md) and the [launch page](https://dk2328.github.io/PARADOX/).
+
 **v1.0.1** · The [public source tag](https://github.com/Dk2328/PARADOX/tree/v1.0.1) includes the [MIT license](LICENSE). The application and trained model are unchanged from v1.0.0. The [release checklist](RELEASE_CHECKLIST.md) tracks publication and hosting independently.
 
 **v1.0.0** · All twelve local milestones are complete within the [audited scope](FINAL_PROJECT_AUDIT.md). This snapshot starts the Git history and predates the license file. Earlier phases are documented by reports and preserved archives. This package includes opt-in temporary visitor sessions and deployment configuration.
